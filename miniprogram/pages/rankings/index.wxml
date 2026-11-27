@@ -238,6 +238,13 @@
         <view class="modal__row modal__row--link tap" bindtap="openMeet"><text>赛事</text><text>{{selected.meet}}</text></view>
         <view class="modal__row"><text>日期</text><text>{{selected.dateLabel || selected.date}}</text></view>
       </view>
+      <view class="modal__career tap" bindtap="openAthlete">
+        <view>
+          <text class="modal__career-title">生涯成绩</text>
+          <text class="modal__career-sub">CAREER RESULTS / 全部比赛</text>
+        </view>
+        <image class="modal__career-arrow" src="/assets/icons/arrow-up-right-white.png" />
+      </view>
     </view>
   </view>
 </view>

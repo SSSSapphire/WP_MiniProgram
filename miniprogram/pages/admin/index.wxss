@@ -343,6 +343,12 @@
   background: #E9E5DA;
 }
 
+.admin-image-preview--qr {
+  width: 120rpx;
+  height: 120rpx;
+  background: #FFFFFF;
+}
+
 .admin-delete {
   margin-top: 18rpx;
   padding: 20rpx;

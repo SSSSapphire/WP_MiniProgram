@@ -69,7 +69,14 @@
             <view class="admin-field admin-field--half"><text class="admin-label">纬度</text><input class="admin-input" type="digit" value="{{form.lat}}" data-field="lat" bindinput="onFormInput" /></view>
             <view class="admin-field admin-field--half"><text class="admin-label">经度</text><input class="admin-input" type="digit" value="{{form.lng}}" data-field="lng" bindinput="onFormInput" /></view>
           </view>
-          <view class="admin-field"><text class="admin-label">二维码 / QR 路径</text><input class="admin-input" value="{{form.qr}}" data-field="qr" bindinput="onFormInput" /></view>
+          <view class="admin-field">
+            <text class="admin-label">二维码 / QR 路径</text>
+            <input class="admin-input" value="{{form.qr}}" data-field="qr" bindinput="onFormInput" placeholder="wxfile:// 或 assets 路径" />
+            <view class="admin-upload-row">
+              <view class="admin-upload tap" data-field="qr" bindtap="pickImage">上传场馆二维码</view>
+              <image wx:if="{{form.qr}}" class="admin-image-preview admin-image-preview--qr" src="{{form.qr}}" mode="aspectFit" />
+            </view>
+          </view>
           <view class="admin-row">
             <view class="admin-field admin-field--half"><text class="admin-label">联系标签</text><input class="admin-input" value="{{form.contactLabel}}" data-field="contactLabel" bindinput="onFormInput" /></view>
             <view class="admin-field admin-field--half"><text class="admin-label">联系说明</text><input class="admin-input" value="{{form.contactNote}}" data-field="contactNote" bindinput="onFormInput" /></view>

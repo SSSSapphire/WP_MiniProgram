@@ -237,6 +237,18 @@ Page({
     }
   },
 
+  openAthlete() {
+    const item = this.data.selected
+    if (!item) {
+      return
+    }
+    const sex = item.sex || (this.data.sex === 'women' ? 'F' : 'M')
+    this.closeSheet()
+    wx.navigateTo({
+      url: `/pages/athlete/index?name=${encodeURIComponent(item.name)}&sex=${sex}`
+    })
+  },
+
   openMeet() {
     const item = this.data.selected
     if (!item || !item.date) {

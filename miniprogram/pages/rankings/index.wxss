@@ -815,6 +815,41 @@
   font-weight: 800;
 }
 
+.modal__career {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+  padding: 18rpx 20rpx;
+  background: #0C0C0C;
+  border-top: 4rpx solid #D8261B;
+}
+
+.modal__career-title {
+  display: block;
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 900;
+  letter-spacing: 1rpx;
+}
+
+.modal__career-sub {
+  display: block;
+  margin-top: 3rpx;
+  color: #B9B4A8;
+  font-family: "Arial Narrow", "Helvetica Neue", sans-serif;
+  font-size: 15rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.modal__career-arrow {
+  width: 30rpx;
+  height: 30rpx;
+  flex: 0 0 30rpx;
+  opacity: 0.9;
+}
+
 
 .controls--after-tools {
   margin-top: 20rpx;
