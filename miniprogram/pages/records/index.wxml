@@ -1,0 +1,100 @@
+<view class="page records-page">
+  <view class="records-hero">
+    <image class="records-hero__image" src="/assets/photo/p2.jpg" mode="aspectFill" />
+    <view class="records-hero__shade"></view>
+    <view class="status-scrim" style="height: {{statusBarHeight}}px"></view>
+    <view class="records-nav" style="top: {{statusBarHeight + 10}}px">
+      <view class="records-nav__back tap" bindtap="goBack">‹</view>
+      <text class="records-nav__title">WP CHINA / RECORDS</text>
+    </view>
+    <view class="records-hero__content">
+      <text class="eyebrow eyebrow--light">WP CHINA / RECORDS</text>
+      <text class="records-title">纪录</text>
+      <text class="records-sub">WORLD / CHINA · 2026 RULEBOOK CLASSES</text>
+    </view>
+  </view>
+
+  <view class="controls records-controls">
+    <view class="sex-row">
+      <view class="sex {{sex === 'men' ? 'is-on' : ''}}" data-sex="men" bindtap="switchSex">男子</view>
+      <view class="sex {{sex === 'women' ? 'is-on' : ''}}" data-sex="women" bindtap="switchSex">女子</view>
+      <text class="sex-row__scope">RULEBOOK</text>
+    </view>
+
+    <view class="division-tabs">
+      <view
+        wx:for="{{divisions}}"
+        wx:key="key"
+        class="division-tab {{division === item.key ? 'is-on' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="switchDivision"
+      >
+        <text class="division-tab__zh">{{item.label}}</text>
+        <text class="division-tab__en">{{item.en}}</text>
+      </view>
+    </view>
+
+    <scroll-view wx:if="{{division === 'masters'}}" class="chips age-chips" scroll-x="{{true}}" show-scrollbar="{{false}}">
+      <view class="chips__inner">
+        <view
+          wx:for="{{ageGroups}}"
+          wx:key="*this"
+          class="chip {{ageGroup === item ? 'chip--on' : ''}}"
+          data-key="{{item}}"
+          bindtap="pickAge"
+        >
+          {{item}}
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="class-grid">
+      <view
+        wx:for="{{classList}}"
+        wx:key="*this"
+        class="chip {{activeClass === item ? 'chip--on' : ''}}"
+        data-key="{{item}}"
+        bindtap="pickClass"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <view class="record-table">
+    <view class="record-head">
+      <text class="record-head__label">LIFT / 项目</text>
+      <view class="record-head__world">WORLD / 世界</view>
+      <view class="record-head__china">CHINA / 全国</view>
+    </view>
+
+    <view wx:for="{{rows}}" wx:key="key" class="record-block">
+      <view class="record-block__title">{{item.label}}</view>
+      <view class="record-block__row">
+        <view class="record-cell record-cell--world">
+          <block wx:if="{{item.world}}">
+            <view class="record-cell__kg">{{item.world.kg}}<text class="record-cell__unit">KG</text></view>
+            <text class="record-cell__name">{{item.world.athlete}}</text>
+            <text class="record-cell__meta">{{item.world.country}} · {{item.world.date || '—'}}</text>
+            <text wx:if="{{item.world.standard}}" class="record-cell__flag">标准值</text>
+          </block>
+          <text wx:else class="record-cell__empty">—</text>
+        </view>
+        <view class="record-cell record-cell--china">
+          <block wx:if="{{item.china}}">
+            <view class="record-cell__kg">{{item.china.kg}}<text class="record-cell__unit">KG</text></view>
+            <text class="record-cell__name">{{item.china.athlete}}</text>
+            <text class="record-cell__meta">CHN · {{item.china.date || '—'}}</text>
+            <text wx:if="{{item.china.standard}}" class="record-cell__flag">标准值</text>
+          </block>
+          <text wx:else class="record-cell__empty">—</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="source">
+    <text class="source__en">SOURCE / WORLDPOWERLIFTING.COM · WORLDPOWERLIFTINGCHINA.COM</text>
+    <text class="source__en">OFFICIAL RECORDS · RULEBOOK 2026 CLASSES</text>
+  </view>
+</view>

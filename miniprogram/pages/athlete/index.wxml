@@ -1,0 +1,65 @@
+<view class="page athlete-page">
+  <view class="statusbar" style="height: {{statusBarHeight}}px"></view>
+  <view class="ath-nav">
+    <view class="ath-nav__back tap" bindtap="goBack">‹</view>
+    <text class="ath-nav__title">WP CHINA / ATHLETE</text>
+  </view>
+
+  <view class="ath-head">
+    <text class="eyebrow">CAREER RECORD</text>
+    <text class="ath-name">{{name}}</text>
+    <text class="ath-meta">{{sexLabel}} · {{meets}} 场记录</text>
+  </view>
+
+  <view class="ath-stats">
+    <view class="ath-stat">
+      <text class="ath-stat__num">{{meets}}</text>
+      <text class="ath-stat__label">参赛记录</text>
+    </view>
+    <view class="ath-stat">
+      <text class="ath-stat__num">{{bestTotal || '—'}}</text>
+      <text class="ath-stat__label">最佳总成绩 KG</text>
+    </view>
+    <view class="ath-stat">
+      <text class="ath-stat__num">{{bestWilks}}</text>
+      <text class="ath-stat__label">最佳 Wilks 2020</text>
+    </view>
+  </view>
+
+  <view class="ath-list">
+    <view class="ath-list__head">
+      <text class="ath-list__title">历年成绩</text>
+      <text class="ath-list__count">{{rows.length}} RESULTS</text>
+    </view>
+
+    <view wx:for="{{rows}}" wx:key="key" class="ath-row tap" data-id="{{item.eventId}}" bindtap="openMeet">
+      <view class="ath-row__top">
+        <text class="ath-row__date">{{item.date}}</text>
+        <text class="ath-row__meet">{{item.meet}}</text>
+      </view>
+      <view class="ath-row__main">
+        <text class="ath-row__class">{{item.class}} KG</text>
+        <text class="ath-row__lifts">深蹲 {{item.squat || '—'}} · 卧推 {{item.bench || '—'}} · 硬拉 {{item.deadlift || '—'}}</text>
+        <view class="ath-row__score">
+          <text class="ath-row__total">{{item.total || '—'}}</text>
+          <text class="ath-row__unit">{{item.total ? 'KG' : ''}}</text>
+        </view>
+      </view>
+      <view class="ath-row__foot">
+        <text class="ath-row__coef">Wilks {{item.wilksText}}</text>
+        <text class="ath-row__arrow">查看赛事 ›</text>
+      </view>
+    </view>
+
+    <view wx:if="{{!rows.length}}" class="empty">
+      <text class="empty__title">暂无记录</text>
+      <text class="empty__text">该选手没有可显示的赛事成绩。</text>
+    </view>
+  </view>
+
+  <view class="source">
+    <view class="source__rule"></view>
+    <text class="source__text">数据 / OPENPOWERLIFTING · WP-CHINA + SUMMIT + APO</text>
+    <text class="source__en">CAREER RECORD / {{meets}} MEETS</text>
+  </view>
+</view>

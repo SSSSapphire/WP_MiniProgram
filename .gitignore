@@ -1,0 +1,29 @@
+# 本地工具 / 构建缓存
+.tmp/
+.vendor/
+__pycache__/
+*.py[cod]
+*.log
+
+# 微信开发者工具本地设置
+project.private.config.json
+
+# Python 虚拟环境
+.venv/
+venv/
+
+# 发布压缩包
+WP-CHINA-MiniProgram.zip
+*.zip
+
+# 任务草稿，不进入产品仓库
+Prompts.txt
+
+# 操作系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node
+node_modules/

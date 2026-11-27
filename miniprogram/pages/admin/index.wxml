@@ -1,0 +1,163 @@
+<view class="page admin-page">
+  <view class="statusbar" style="height: {{statusBarHeight}}px"></view>
+  <view class="admin-nav">
+    <view class="admin-nav__back tap" bindtap="goBack">‹</view>
+    <text class="admin-nav__title">WP CHINA / ADMIN</text>
+    <text wx:if="{{authed}}" class="admin-nav__out tap" bindtap="logout">退出</text>
+  </view>
+
+  <view wx:if="{{!authed}}" class="admin-login">
+    <text class="admin-kicker">CONTENT OPERATIONS</text>
+    <text class="admin-title">数据管理</text>
+    <text class="admin-intro">管理员可维护场馆与赛事内容。该通道把修改保存在本机，适合内容校对和演示；正式环境应接入云数据库或后台 API。</text>
+    <view class="admin-login__box">
+      <text class="admin-label">ADMIN PASSWORD</text>
+      <input class="admin-input" password="{{true}}" value="{{password}}" bindinput="onPassword" placeholder="输入管理员密码" placeholder-class="admin-placeholder" />
+      <view class="admin-btn admin-btn--dark tap" bindtap="login">进入管理</view>
+    </view>
+    <text wx:if="{{message}}" class="admin-message">{{message}}</text>
+    <text class="admin-hint">默认密码：WPCHINA2026（可在 pages/admin/index.js 修改）</text>
+  </view>
+
+  <block wx:else>
+    <view class="admin-tabs">
+      <view class="admin-tab {{tab === 'venues' ? 'is-on' : ''}}" data-tab="venues" bindtap="switchTab">场馆</view>
+      <view class="admin-tab {{tab === 'events' ? 'is-on' : ''}}" data-tab="events" bindtap="switchTab">赛事</view>
+      <view class="admin-tab {{tab === 'partners' ? 'is-on' : ''}}" data-tab="partners" bindtap="switchTab">合作伙伴</view>
+      <view class="admin-tab {{tab === 'json' ? 'is-on' : ''}}" data-tab="json" bindtap="switchTab">导入 / 导出</view>
+    </view>
+
+    <view wx:if="{{message}}" class="admin-message admin-message--inline">{{message}}</view>
+
+    <block wx:if="{{tab !== 'json'}}">
+      <view wx:if="{{editing}}" class="admin-editor">
+        <view class="admin-editor__head">
+          <text class="admin-editor__title">{{editing.type === 'venue' ? '编辑场馆' : editing.type === 'event' ? '编辑赛事' : '编辑合作伙伴'}}</text>
+          <text class="admin-editor__id">{{editing.id}}</text>
+        </view>
+
+        <block wx:if="{{editing.type === 'venue'}}">
+          <view class="admin-field"><text class="admin-label">名称 / NAME</text><input class="admin-input" value="{{form.name}}" data-field="name" bindinput="onFormInput" /></view>
+          <view class="admin-field"><text class="admin-label">英文名 / EN</text><input class="admin-input" value="{{form.en}}" data-field="en" bindinput="onFormInput" /></view>
+          <view class="admin-row">
+            <view class="admin-field admin-field--half"><text class="admin-label">城市</text><input class="admin-input" value="{{form.city}}" data-field="city" bindinput="onFormInput" /></view>
+            <view class="admin-field admin-field--half"><text class="admin-label">区县</text><input class="admin-input" value="{{form.district}}" data-field="district" bindinput="onFormInput" /></view>
+          </view>
+          <view class="admin-field"><text class="admin-label">地址 / ADDRESS</text><input class="admin-input" value="{{form.address}}" data-field="address" bindinput="onFormInput" /></view>
+          <view class="admin-row">
+            <view class="admin-field admin-field--half"><text class="admin-label">电话</text><input class="admin-input" value="{{form.phone}}" data-field="phone" bindinput="onFormInput" /></view>
+            <view class="admin-field admin-field--half"><text class="admin-label">微信</text><input class="admin-input" value="{{form.wechat}}" data-field="wechat" bindinput="onFormInput" /></view>
+          </view>
+          <view class="admin-row">
+            <view class="admin-field admin-field--half"><text class="admin-label">标签</text><input class="admin-input" value="{{form.tag}}" data-field="tag" bindinput="onFormInput" /></view>
+            <view class="admin-field admin-field--half"><text class="admin-label">认证 / CLUB</text><input class="admin-input" value="{{form.club}}" data-field="club" bindinput="onFormInput" /></view>
+          </view>
+          <view class="admin-field">
+            <text class="admin-label">封面 / LOGO 图片路径</text>
+            <input class="admin-input" value="{{form.cover}}" data-field="cover" bindinput="onFormInput" placeholder="wxfile:// 或 assets 路径" />
+            <view class="admin-upload-row">
+              <view class="admin-upload tap" data-field="cover" bindtap="pickImage">从相册选择封面</view>
+              <image wx:if="{{form.cover}}" class="admin-image-preview" src="{{form.cover}}" mode="aspectFill" />
+            </view>
+          </view>
+          <view class="admin-field">
+            <text class="admin-label">宣传图 / GALLERY（每行一个路径）</text>
+            <textarea class="admin-textarea" value="{{form.images}}" data-field="images" bindinput="onFormInput" auto-height="{{true}}" />
+            <view class="admin-upload tap" data-field="images" bindtap="pickImage">添加宣传图（可多选）</view>
+          </view>
+          <view class="admin-row">
+            <view class="admin-field admin-field--half"><text class="admin-label">纬度</text><input class="admin-input" type="digit" value="{{form.lat}}" data-field="lat" bindinput="onFormInput" /></view>
+            <view class="admin-field admin-field--half"><text class="admin-label">经度</text><input class="admin-input" type="digit" value="{{form.lng}}" data-field="lng" bindinput="onFormInput" /></view>
+          </view>
+          <view class="admin-field"><text class="admin-label">二维码 / QR 路径</text><input class="admin-input" value="{{form.qr}}" data-field="qr" bindinput="onFormInput" /></view>
+          <view class="admin-row">
+            <view class="admin-field admin-field--half"><text class="admin-label">联系标签</text><input class="admin-input" value="{{form.contactLabel}}" data-field="contactLabel" bindinput="onFormInput" /></view>
+            <view class="admin-field admin-field--half"><text class="admin-label">联系说明</text><input class="admin-input" value="{{form.contactNote}}" data-field="contactNote" bindinput="onFormInput" /></view>
+          </view>
+          <view class="admin-field"><text class="admin-label">简介 / INTRO（每行一段）</text><textarea class="admin-textarea" value="{{form.intro}}" data-field="intro" bindinput="onFormInput" auto-height="{{true}}" /></view>
+        </block>
+
+        <block wx:elif="{{editing.type === 'event'}}">
+          <view class="admin-field"><text class="admin-label">名称 / NAME</text><input class="admin-input" value="{{form.name}}" data-field="name" bindinput="onFormInput" /></view>
+          <view class="admin-row">
+            <view class="admin-field admin-field--half"><text class="admin-label">日期</text><input class="admin-input" value="{{form.date}}" data-field="date" bindinput="onFormInput" placeholder="YYYY-MM-DD" /></view>
+            <view class="admin-field admin-field--half"><text class="admin-label">状态</text><input class="admin-input" value="{{form.status}}" data-field="status" bindinput="onFormInput" /></view>
+          </view>
+          <view class="admin-field"><text class="admin-label">场馆名</text><input class="admin-input" value="{{form.venueName}}" data-field="venueName" bindinput="onFormInput" /></view>
+          <view class="admin-field"><text class="admin-label">场馆地址</text><input class="admin-input" value="{{form.venueAddress}}" data-field="venueAddress" bindinput="onFormInput" /></view>
+          <view class="admin-row">
+            <view class="admin-field admin-field--half"><text class="admin-label">参赛人数</text><input class="admin-input" type="number" value="{{form.lifters}}" data-field="lifters" bindinput="onFormInput" /></view>
+            <view class="admin-field admin-field--half"><text class="admin-label">最高总成绩</text><input class="admin-input" type="digit" value="{{form.bestTotal}}" data-field="bestTotal" bindinput="onFormInput" /></view>
+          </view>
+          <view class="admin-row">
+            <view class="admin-field admin-field--half"><text class="admin-label">限额人数</text><input class="admin-input" type="number" value="{{form.limit}}" data-field="limit" bindinput="onFormInput" /></view>
+            <view class="admin-field admin-field--half"><text class="admin-label">封面路径</text><input class="admin-input" value="{{form.cover}}" data-field="cover" bindinput="onFormInput" /></view>
+          </view>
+          <view class="admin-field"><text class="admin-label">简介 / INTRO</text><textarea class="admin-textarea" value="{{form.intro}}" data-field="intro" bindinput="onFormInput" auto-height="{{true}}" /></view>
+        </block>
+
+        <block wx:else>
+          <view class="admin-row">
+            <view class="admin-field admin-field--half"><text class="admin-label">序号</text><input class="admin-input" value="{{form.no}}" data-field="no" bindinput="onFormInput" /></view>
+            <view class="admin-field admin-field--half"><text class="admin-label">英文 / EN</text><input class="admin-input" value="{{form.en}}" data-field="en" bindinput="onFormInput" /></view>
+          </view>
+          <view class="admin-field"><text class="admin-label">名称 / NAME</text><input class="admin-input" value="{{form.name}}" data-field="name" bindinput="onFormInput" /></view>
+          <view class="admin-field"><text class="admin-label">领域 / FIELD</text><input class="admin-input" value="{{form.field}}" data-field="field" bindinput="onFormInput" /></view>
+          <view class="admin-field"><text class="admin-label">说明 / NOTE</text><input class="admin-input" value="{{form.note}}" data-field="note" bindinput="onFormInput" /></view>
+        </block>
+
+        <view class="admin-actions">
+          <view class="admin-btn admin-btn--light tap" bindtap="cancelEdit">取消</view>
+          <view class="admin-btn admin-btn--dark tap" bindtap="save">保存修改</view>
+        </view>
+        <view class="admin-delete tap" bindtap="removeItem">删除此{{editing.type === 'venue' ? '场馆' : editing.type === 'event' ? '赛事' : '合作伙伴'}}</view>
+      </view>
+
+      <view wx:else class="admin-list">
+        <view class="admin-list__head">
+          <text>{{tab === 'venues' ? '认证场馆' : tab === 'events' ? '2026 赛事' : '合作伙伴'}}</text>
+          <text>{{tab === 'venues' ? venues.length : tab === 'events' ? events.length : partners.length}} 条</text>
+        </view>
+        <block wx:if="{{tab === 'venues'}}">
+          <view wx:for="{{venues}}" wx:key="id" class="admin-item tap" data-type="venue" data-id="{{item.id}}" bindtap="startEdit">
+            <view class="admin-item__body">
+              <text class="admin-item__name">{{item.name}}</text>
+              <text class="admin-item__meta">{{item.city}} · {{item.district}}</text>
+            </view>
+            <view class="admin-item__arrow"><text>编辑</text><image class="admin-item__arrow-icon" src="/assets/icons/arrow-up-right-red.png" /></view>
+          </view>
+        </block>
+        <block wx:elif="{{tab === 'events'}}">
+          <view wx:for="{{events}}" wx:key="id" class="admin-item tap" data-type="event" data-id="{{item.id}}" bindtap="startEdit">
+            <view class="admin-item__body">
+              <text class="admin-item__name">{{item.name}}</text>
+              <text class="admin-item__meta">{{item.date}} · {{item.venueName}}</text>
+            </view>
+            <view class="admin-item__arrow"><text>编辑</text><image class="admin-item__arrow-icon" src="/assets/icons/arrow-up-right-red.png" /></view>
+          </view>
+        </block>
+        <block wx:else>
+          <view wx:for="{{partners}}" wx:key="id" class="admin-item tap" data-type="partner" data-id="{{item.id}}" bindtap="startEdit">
+            <view class="admin-item__body">
+              <text class="admin-item__name">{{item.no}} · {{item.name}}</text>
+              <text class="admin-item__meta">{{item.en}} · {{item.field}}</text>
+            </view>
+            <view class="admin-item__arrow"><text>编辑</text><image class="admin-item__arrow-icon" src="/assets/icons/arrow-up-right-red.png" /></view>
+          </view>
+        </block>
+        <view class="admin-note">修改保存在本机缓存，不会自动同步给其他用户。正式运营请将同一套字段接入云数据库或后台 API。</view>
+      </view>
+    </block>
+
+    <view wx:if="{{tab === 'json'}}" class="admin-json">
+      <view class="admin-actions admin-actions--top">
+        <view class="admin-btn admin-btn--light tap" bindtap="exportJson">生成 JSON</view>
+        <view class="admin-btn admin-btn--light tap" bindtap="copyJson">复制</view>
+        <view class="admin-btn admin-btn--dark tap" bindtap="importJson">导入</view>
+      </view>
+      <textarea class="admin-json__area" value="{{json}}" bindinput="onJsonInput" placeholder="粘贴包含 venues / events 两个数组的 JSON" placeholder-class="admin-placeholder" />
+      <view class="admin-btn admin-btn--danger tap" bindtap="reset">恢复内置数据</view>
+      <text class="admin-note">JSON 可用于备份、批量修改或在另一台设备恢复。导入前请保留原数据。</text>
+    </view>
+  </block>
+</view>

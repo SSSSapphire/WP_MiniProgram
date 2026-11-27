@@ -1,0 +1,107 @@
+<view class="page venues-page">
+  <view class="statusbar" style="height: {{statusBarHeight}}px"></view>
+  <view class="statusbar statusbar--fixed" style="height: {{statusBarHeight}}px"></view>
+  <view class="masthead">
+    <image class="masthead__logo" src="/assets/wp/logo.jpg" mode="aspectFit" />
+  </view>
+
+  <view class="hero">
+    <image class="hero__image" src="/assets/photo/p1.jpg" mode="aspectFill" />
+    <view class="hero__shade"></view>
+    <view class="hero__content">
+      <text class="eyebrow eyebrow--light">WP CHINA / PARTNER NETWORK</text>
+      <text class="hero__title">场馆</text>
+      <text class="hero__en">CERTIFIED PARTNER GYMS</text>
+      <view class="hero__stats">
+        <view class="hero__stat">
+          <text class="hero__stat-num">{{meta.venues}}</text>
+          <text class="hero__stat-label">场馆</text>
+        </view>
+        <view class="hero__stat">
+          <text class="hero__stat-num">{{cityCount}}</text>
+          <text class="hero__stat-label">城市</text>
+        </view>
+        <view class="hero__stat">
+          <text class="hero__stat-num">{{meta.meets}}</text>
+          <text class="hero__stat-label">赛事</text>
+        </view>
+        <view class="hero__stat">
+          <text class="hero__stat-num">{{meta.lifters}}</text>
+          <text class="hero__stat-label">参赛人次</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="search-wrap">
+    <view class="search">
+      <view class="search__mark"></view>
+      <input
+        class="search__input"
+        value="{{keyword}}"
+        placeholder="搜索场馆、城市或地址"
+        placeholder-class="search__placeholder"
+        confirm-type="search"
+        bindinput="onSearchInput"
+      />
+      <text wx:if="{{keyword}}" class="search__clear" bindtap="clearSearch">×</text>
+    </view>
+  </view>
+
+  <view class="grid-head">
+    <text class="grid-head__title">全部场馆</text>
+    <text class="grid-head__count">{{resultCount}} VENUES</text>
+  </view>
+
+  <view wx:if="{{resultCount}}" class="venue-grid">
+    <view
+      wx:for="{{venues}}"
+      wx:key="id"
+      class="venue-card tap"
+      data-id="{{item.id}}"
+      bindtap="goDetail"
+    >
+      <view class="venue-card__media">
+        <image class="venue-card__image" src="{{item.cover}}" mode="aspectFill" lazy-load="{{true}}" />
+        <text class="venue-card__no">{{item.no}}</text>
+      </view>
+      <view class="venue-card__body">
+        <text class="venue-card__name">{{item.name}}</text>
+        <text class="venue-card__city">{{item.city}} · {{item.district}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty">
+    <text class="empty__title">没有匹配的场馆</text>
+    <text class="empty__text">试试其他城市或关键词</text>
+  </view>
+
+  <view class="sponsors">
+    <view class="sponsors__head">
+      <text class="sponsors__title">合作伙伴</text>
+      <text class="sponsors__en">PARTNERS</text>
+    </view>
+    <scroll-view class="sponsor-scroll" scroll-x="{{true}}" show-scrollbar="{{false}}">
+      <view class="sponsor-list">
+        <view wx:for="{{sponsors}}" wx:key="id" class="sponsor-card">
+          <text class="sponsor-card__no">{{item.no}}</text>
+          <text class="sponsor-card__en">{{item.en}}</text>
+          <text class="sponsor-card__name">{{item.name}}</text>
+          <text class="sponsor-card__field">{{item.field}}</text>
+        </view>
+      </view>
+    </scroll-view>
+    <text class="sponsors__note">排名不分先后</text>
+  </view>
+
+  <view class="source">
+    <view class="source__rule"></view>
+    <text class="source__text">WP CHINA 赛历 · {{meta.venues}} 个认证场馆 · {{meta.lifters}} 人次</text>
+    <text class="source__en">SOURCE / WP CHINA · OPENPOWERLIFTING</text>
+  </view>
+  <view class="admin-entry tap" bindtap="openAdmin">
+    <text>数据管理 / ADMIN</text>
+    <view class="admin-entry__label"><text>本地内容维护通道</text><image class="admin-entry__arrow" src="/assets/icons/arrow-up-right-red.png" /></view>
+  </view>
+</view>

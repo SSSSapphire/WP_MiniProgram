@@ -1,0 +1,243 @@
+<view class="page rankings-page">
+  <view class="statusbar" style="height: {{statusBarHeight}}px"></view>
+  <view class="statusbar statusbar--fixed" style="height: {{statusBarHeight}}px"></view>
+  <view class="masthead">
+    <image class="masthead__logo" src="/assets/wp/logo.jpg" mode="aspectFit" />
+  </view>
+
+  <view class="hero">
+    <image class="hero__image" src="/assets/photo/p4.jpg" mode="aspectFill" />
+    <view class="hero__shade"></view>
+    <view class="hero__content">
+      <text class="eyebrow eyebrow--light">WP CHINA / RANKINGS</text>
+      <text class="hero__title">排名</text>
+      <text class="hero__en">NATIONAL RANKING / WILKS 2020</text>
+      <view class="hero__stats">
+        <view class="hero__stat">
+          <text class="hero__stat-num">{{meta.athletes}}</text>
+          <text class="hero__stat-label">运动员</text>
+        </view>
+        <view class="hero__stat">
+          <text class="hero__stat-num">{{meta.meets}}</text>
+          <text class="hero__stat-label">赛事</text>
+        </view>
+        <view class="hero__stat">
+          <text class="hero__stat-num">{{meta.results}}</text>
+          <text class="hero__stat-label">有效成绩</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="rank-tools">
+    <view class="rank-tool tap" bindtap="openCalculator">
+      <view>
+        <text class="rank-tool__title">WILKS 2020 计算器</text>
+        <text class="rank-tool__text">输入体重与总成绩，查看 Wilks 2020 分数和人群排名</text>
+      </view>
+      <image class="rank-tool__arrow" src="/assets/icons/arrow-up-right-red.png" />
+    </view>
+    <view class="rank-tool rank-tool--records tap" bindtap="openRecords">
+      <view>
+        <text class="rank-tool__title">世界 / 全国纪录</text>
+        <text class="rank-tool__text">WORLD / CHINA · OPEN DIVISION</text>
+      </view>
+      <image class="rank-tool__arrow" src="/assets/icons/arrow-up-right-white.png" />
+    </view>
+  </view>
+
+  <view class="controls controls--after-tools">
+    <view class="seg">
+      <view class="seg__item {{scope === 'all' ? 'is-on' : ''}}" data-scope="all" bindtap="switchScope">
+        <text class="seg__cn">历史最佳</text>
+        <text class="seg__en">ALL-TIME</text>
+      </view>
+      <view class="seg__item {{scope === '2026' ? 'is-on' : ''}}" data-scope="2026" bindtap="switchScope">
+        <text class="seg__cn">2026 赛季</text>
+        <text class="seg__en">SEASON</text>
+      </view>
+    </view>
+
+    <view class="sex-row">
+      <view class="sex {{sex === 'all' ? 'is-on' : ''}}" data-sex="all" bindtap="switchSex">全部</view>
+      <view class="sex {{sex === 'men' ? 'is-on' : ''}}" data-sex="men" bindtap="switchSex">男子</view>
+      <view class="sex {{sex === 'women' ? 'is-on' : ''}}" data-sex="women" bindtap="switchSex">女子</view>
+      <text class="sex-row__scope">{{scopeLabel}} · {{scopeCount}} 名入榜选手</text>
+    </view>
+
+    <scroll-view class="chips class-chips" scroll-x="{{true}}" show-scrollbar="{{false}}">
+      <view class="chips__inner">
+        <view
+          wx:for="{{classList}}"
+          wx:key="key"
+          class="chip {{activeClass === item.key ? 'chip--on' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="pickClass"
+        >
+          <view wx:if="{{activeClass === item.key}}" class="chip__dot"></view>
+          {{item.label}}
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view wx:if="{{champion}}" class="leader">
+    <view class="leader__head">
+      <text class="leader__label">CURRENT LEADER / 01</text>
+      <text class="leader__class">{{sexLabel}} · {{classMeta.label}}</text>
+    </view>
+    <view class="leader__card" data-item="{{champion}}" bindtap="openSheet">
+      <view class="leader__rank">01</view>
+      <view class="leader__body">
+        <text class="leader__name">{{champion.name}}</text>
+        <text class="leader__meta">{{champion.bw}} KG · {{champion.meet}}</text>
+        <view class="leader__lifts">
+          <view class="lift">
+            <text class="lift__label">SQUAT</text>
+            <text class="lift__num">{{champion.squat}}</text>
+          </view>
+          <view class="lift">
+            <text class="lift__label">BENCH</text>
+            <text class="lift__num">{{champion.bench}}</text>
+          </view>
+          <view class="lift">
+            <text class="lift__label">DEADLIFT</text>
+            <text class="lift__num">{{champion.deadlift}}</text>
+          </view>
+          <view class="lift lift--total">
+            <text class="lift__label">TOTAL</text>
+            <text class="lift__num">{{champion.total}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="leader__total">
+        <text class="leader__total-num">{{champion.wilks}}</text>
+        <text class="leader__total-unit">WILKS</text>
+        <view class="leader__tap"><text>明细</text><image class="leader__tap-icon" src="/assets/icons/arrow-up-right-red.png" /></view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{list.length}}" class="chasers">
+    <view class="chaser-head">
+      <text class="chaser-head__rank">#</text>
+      <text class="chaser-head__athlete">运动员 / 赛事</text>
+      <text class="chaser-head__total">WILKS 2020</text>
+    </view>
+    <view
+      wx:for="{{list}}"
+      wx:key="rank"
+      class="chaser tap"
+      data-item="{{item}}"
+      bindtap="openSheet"
+    >
+      <text class="chaser__rank">{{item.rankLabel}}</text>
+      <view class="chaser__body">
+        <view class="chaser__line">
+          <text class="chaser__name">{{item.name}}</text>
+          <text class="chaser__bw">{{item.bw}} kg</text>
+        </view>
+        <text class="chaser__meet">{{item.meet}} · {{item.total}} KG</text>
+      </view>
+      <view class="chaser__total">
+        <text class="chaser__num">{{item.wilks}}</text>
+        <text class="chaser__unit">WILKS</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty">
+    <text class="empty__title">该级别暂无排名</text>
+    <text class="empty__text">试试其他级别或赛季</text>
+  </view>
+
+  <view class="all-athletes">
+    <view class="all-head">
+      <view>
+        <text class="all-title">全部选手</text>
+        <text class="all-sub">{{allLabel}}</text>
+      </view>
+      <text class="all-count">{{allCount}} ATHLETES</text>
+    </view>
+    <view class="all-filters">
+      <view class="sex-row">
+        <view class="sex {{allSex === 'all' ? 'is-on' : ''}}" data-sex="all" bindtap="switchAllSex">全部</view>
+        <view class="sex {{allSex === 'men' ? 'is-on' : ''}}" data-sex="men" bindtap="switchAllSex">男子</view>
+        <view class="sex {{allSex === 'women' ? 'is-on' : ''}}" data-sex="women" bindtap="switchAllSex">女子</view>
+      </view>
+      <scroll-view class="chips class-chips" scroll-x="{{true}}" show-scrollbar="{{false}}">
+        <view class="chips__inner">
+          <view wx:for="{{allClassList}}" wx:key="key" class="chip {{allClass === item.key ? 'chip--on' : ''}}" data-key="{{item.key}}" bindtap="pickAllClass">{{item.label}}</view>
+        </view>
+      </scroll-view>
+    </view>
+    <view class="all-search">
+      <input class="all-search__input" value="{{keyword}}" placeholder="搜索选手 / 级别 / 赛事" confirm-type="search" bindinput="onSearch" />
+      <text class="all-search__hint">{{keyword ? '全库搜索' : '本级全部'}}</text>
+    </view>
+    <view wx:if="{{allRows.length}}" class="all-list">
+      <view wx:for="{{allRows}}" wx:key="key" class="all-row tap" data-item="{{item}}" bindtap="openSheet">
+        <text class="all-row__rank">{{item.rank}}</text>
+        <view class="all-row__body">
+          <view class="all-row__line">
+            <text class="all-row__name">{{item.name}}</text>
+            <text class="all-row__class">{{item.sex === 'M' ? '男子' : '女子'}} {{item.class}} KG</text>
+          </view>
+          <text class="all-row__meet">{{item.meet}} · {{item.total}} KG</text>
+        </view>
+        <text class="all-row__wilks">{{item.wilks}}</text>
+      </view>
+    </view>
+    <view wx:else class="empty empty--small">
+      <text class="empty__title">没有匹配的选手</text>
+      <text class="empty__text">换一个姓名、级别或赛事关键词</text>
+    </view>
+  </view>
+
+  <view class="note">
+    <text class="note__title">关于排名</text>
+    <text class="note__text">{{meta.note}}</text>
+    <text class="note__text">数据范围：{{meta.seasons}} · {{meta.meets}} 场 {{meta.scopeLabel}} 赛事 · {{meta.results}} 条有效成绩。排名按 Wilks 2020 分数排序；姓名按拼音音节归并，中文名与拼音名视为同一选手。</text>
+  </view>
+
+  <view class="source">
+    <text class="source__en">SOURCE / OPENPOWERLIFTING · WP-CHINA + SUMMIT + ASIA PACIFIC OPEN</text>
+    <text class="source__en">UPDATED / {{meta.updated}}</text>
+  </view>
+
+  <view wx:if="{{sheetOpen && selected}}" class="modal" catchtap="closeSheet">
+    <view class="modal__card" catchtap="stop">
+      <view class="modal__top">
+        <view>
+          <text class="modal__eyebrow">{{scopeLabel}} / {{sexLabel}} {{selected.class}} KG</text>
+          <text class="modal__name">{{selected.name}}</text>
+        </view>
+        <view class="modal__close" catchtap="closeSheet">×</view>
+      </view>
+      <view class="modal__total-row">
+        <text class="modal__total">{{selected.wilks}}</text>
+        <text class="modal__unit">WILKS 2020</text>
+      </view>
+      <view class="modal__grid">
+        <view class="modal__cell">
+          <text class="modal__cell-label">SQUAT / 深蹲</text>
+          <text class="modal__cell-num">{{selected.squat}}</text>
+        </view>
+        <view class="modal__cell">
+          <text class="modal__cell-label">BENCH / 卧推</text>
+          <text class="modal__cell-num">{{selected.bench}}</text>
+        </view>
+        <view class="modal__cell">
+          <text class="modal__cell-label">DEADLIFT / 硬拉</text>
+          <text class="modal__cell-num">{{selected.deadlift}}</text>
+        </view>
+      </view>
+      <view class="modal__meta">
+        <view class="modal__row"><text>体重</text><text>{{selected.bw}} KG</text></view>
+        <view class="modal__row"><text>总成绩</text><text>{{selected.total}} KG</text></view>
+        <view class="modal__row modal__row--link tap" bindtap="openMeet"><text>赛事</text><text>{{selected.meet}}</text></view>
+        <view class="modal__row"><text>日期</text><text>{{selected.dateLabel || selected.date}}</text></view>
+      </view>
+    </view>
+  </view>
+</view>

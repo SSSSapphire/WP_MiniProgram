@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/venues/index",
+    "pages/events/index",
+    "pages/rankings/index",
+    "pages/venue-detail/index",
+    "pages/event-detail/index",
+    "pages/athlete/index",
+    "pages/calculator/index",
+    "pages/records/index",
+    "pages/history/index",
+    "pages/admin/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "WP CHINA",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F3F2ED",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8C8A82",
+    "selectedColor": "#D8261B",
+    "backgroundColor": "#0C0C0C",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/venues/index",
+        "text": "场馆",
+        "iconPath": "assets/icons/tab-venues.png",
+        "selectedIconPath": "assets/icons/tab-venues-active.png"
+      },
+      {
+        "pagePath": "pages/events/index",
+        "text": "赛事",
+        "iconPath": "assets/icons/tab-events.png",
+        "selectedIconPath": "assets/icons/tab-events-active.png"
+      },
+      {
+        "pagePath": "pages/rankings/index",
+        "text": "排名",
+        "iconPath": "assets/icons/tab-rankings.png",
+        "selectedIconPath": "assets/icons/tab-rankings-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

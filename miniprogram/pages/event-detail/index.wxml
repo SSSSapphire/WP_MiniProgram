@@ -1,0 +1,152 @@
+<view wx:if="{{event}}" class="page page--detail event-detail-page">
+  <view class="status-scrim" style="height: {{statusBarHeight}}px"></view>
+  <view class="hero" bindtap="previewCover">
+    <image class="hero__image" src="{{venue ? venue.images[1] : event.cover}}" mode="aspectFill" />
+    <view class="hero__shade"></view>
+    <view class="hero__back tap" style="top: {{backTop}}px" bindtap="goBack">‹</view>
+    <view class="hero__top">
+      <text class="hero__label">WP CHINA SANCTIONED EVENT</text>
+      <text class="hero__status">{{event.status}}</text>
+    </view>
+    <view class="hero__date">
+      <text class="hero__date-day">{{event.dateLabel}}</text>
+      <text class="hero__date-year">{{event.year || '2026'}} / {{event.region}}</text>
+    </view>
+  </view>
+
+  <view class="sheet">
+    <view class="sheet__top">
+      <text class="sheet__city">{{event.city}} · {{event.provinceLabel || event.province}}</text>
+      <text class="sheet__no">MEET / {{event.id}}</text>
+    </view>
+
+    <text class="event-name">{{event.name}}</text>
+    <text class="event-source">OPENPOWERLIFTING / {{event.series === 'WP Asia Pacific Open' ? 'ASIA PACIFIC OPEN' : 'WP-CHINA'}}</text>
+
+    <view class="meta-row">
+      <text>{{event.date}}</text>
+      <text class="meta-row__dot">·</text>
+      <text>{{event.venueName}}</text>
+      <text class="meta-row__dot">·</text>
+      <text>{{event.lifters}} 名选手</text>
+    </view>
+
+    <view class="stats">
+      <view class="stat">
+        <text class="stat__num">{{event.lifters}}</text>
+        <text class="stat__label">参赛选手</text>
+      </view>
+      <view class="stat">
+        <text class="stat__num">{{event.scored}}</text>
+        <text class="stat__label">有效成绩</text>
+      </view>
+      <view class="stat">
+        <text class="stat__num">{{classCount}}</text>
+        <text class="stat__label">入榜级别</text>
+      </view>
+      <view class="stat">
+        <text class="stat__num">RAW</text>
+        <text class="stat__label">装备级别</text>
+      </view>
+    </view>
+
+    <view class="block">
+      <view class="section-label">
+        <text class="section-label__no">01</text>
+        <text class="section-label__text">赛事信息</text>
+        <view class="section-label__line"></view>
+      </view>
+      <text class="paragraph">{{event.intro}}</text>
+      <view wx:if="{{venue}}" class="venue-card tap" bindtap="goVenue">
+        <image class="venue-card__image" src="{{venue.images[1] || event.cover}}" mode="aspectFill" />
+        <view class="venue-card__body">
+          <text class="venue-card__label">COMPETITION VENUE</text>
+          <text class="venue-card__name">{{event.venueName}}</text>
+          <text class="venue-card__address">{{event.venueAddress}}</text>
+        </view>
+        <image class="venue-card__arrow" src="/assets/icons/arrow-up-right-red.png" />
+      </view>
+      <view wx:else class="venue-card venue-card--archive">
+        <view class="venue-card__body">
+          <text class="venue-card__label">MEET LOCATION</text>
+          <text class="venue-card__name">{{event.venueName}}</text>
+          <text class="venue-card__address">{{event.venueAddress}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="block">
+      <view class="section-label">
+        <text class="section-label__no">02</text>
+        <text class="section-label__text">比赛成绩</text>
+        <view class="section-label__line"></view>
+      </view>
+
+      <view wx:if="{{disciplines.length > 1}}" class="disc-tabs">
+        <view
+          wx:for="{{disciplines}}"
+          wx:key="key"
+          class="disc-tab {{activeDiscipline === item.key ? 'is-on' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="switchDiscipline"
+        >
+          <text class="disc-tab__label">{{item.label}}</text>
+          <text class="disc-tab__count">{{item.count}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{rows.length}}" class="result-head">
+        <text class="result-head__rank">#</text>
+        <text class="result-head__athlete">运动员 / 点击查看生涯</text>
+        <text class="result-head__total">{{metricHead}}</text>
+      </view>
+
+      <view wx:for="{{rows}}" wx:key="_key" class="result-row tap" data-name="{{item.name}}" data-sex="{{item.sex}}" bindtap="openAthlete">
+        <text class="result-row__rank">{{item.rank || '—'}}</text>
+        <view class="result-row__athlete">
+          <view class="result-row__name-line">
+            <text class="result-row__name">{{item.name}}</text>
+            <text class="result-row__class">{{item.sex === 'M' ? '男子' : '女子'}} / {{item.class}} KG</text>
+          </view>
+          <text class="result-row__lifts">深蹲 {{item.squat || '—'}} · 卧推 {{item.bench || '—'}} · 硬拉 {{item.deadlift || '—'}}</text>
+        </view>
+        <view class="result-row__total">
+          <view class="result-row__metric">
+            <text class="result-row__num">{{item.metricValue || '—'}}</text>
+            <text class="result-row__unit">{{item.metricValue ? 'KG' : ''}}</text>
+          </view>
+          <text wx:if="{{item.wilksText}}" class="result-row__coef">Wilks {{item.wilksText}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{!rows.length}}" class="empty">
+        <text class="empty__title">赛事尚未开始</text>
+        <text class="empty__text">成绩将在赛后更新，届时按 Wilks 2020 分数与单项分组排名。</text>
+      </view>
+
+      <text class="result-note">{{resultNote}}</text>
+    </view>
+
+    <view class="source">
+      <view class="source__rule"></view>
+      <text class="source__text">数据 / OPENPOWERLIFTING · WP-CHINA</text>
+      <text class="source__text">级别 / WP RULEBOOK 2026 · 3.4 WEIGHT CLASSES</text>
+      <text class="source__en">VERIFIED / {{event.date}} · {{event.status}}</text>
+    </view>
+  </view>
+
+  <view class="actionbar">
+    <button class="actionbar__share" open-type="share">
+      <text class="actionbar__share-en">SHARE</text>
+      <text class="actionbar__share-cn">分享</text>
+    </button>
+    <view wx:if="{{venue}}" class="actionbar__main tap" bindtap="goVenue">
+      <text>查看场馆</text>
+      <image class="actionbar__arrow" src="/assets/icons/arrow-up-right-white.png" />
+    </view>
+    <view wx:else class="actionbar__main tap" bindtap="goBack">
+      <text>返回赛历</text>
+      <image class="actionbar__arrow" src="/assets/icons/arrow-up-right-white.png" />
+    </view>
+  </view>
+</view>

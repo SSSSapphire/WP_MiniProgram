@@ -1,0 +1,47 @@
+<view class="page calc-page">
+  <view class="statusbar" style="height: {{statusBarHeight}}px"></view>
+  <view class="calc-nav">
+    <view class="calc-nav__back tap" bindtap="goBack">‹</view>
+    <text class="calc-nav__title">WILKS 2020 / CALCULATOR</text>
+  </view>
+
+  <view class="calc-head">
+    <text class="eyebrow">WP CHINA / PERFORMANCE TOOL</text>
+    <text class="calc-title">系数计算器</text>
+    <text class="calc-intro">输入体重与总成绩，计算 Wilks 2020 分数，并与 WP CHINA 历史成绩群体比较。</text>
+  </view>
+
+  <view class="calc-panel">
+    <view class="calc-sex">
+      <view class="calc-sex__item {{sex === 'men' ? 'is-on' : ''}}" data-sex="men" bindtap="switchSex">男子 / MEN</view>
+      <view class="calc-sex__item {{sex === 'women' ? 'is-on' : ''}}" data-sex="women" bindtap="switchSex">女子 / WOMEN</view>
+    </view>
+    <view class="calc-field">
+      <text class="calc-field__label">体重 / BODYWEIGHT</text>
+      <view class="calc-field__input-wrap">
+        <input class="calc-field__input" type="digit" value="{{bodyweight}}" bindinput="onBodyweight" />
+        <text class="calc-field__unit">KG</text>
+      </view>
+    </view>
+    <view class="calc-field">
+      <text class="calc-field__label">总成绩 / TOTAL</text>
+      <view class="calc-field__input-wrap">
+        <input class="calc-field__input" type="digit" value="{{total}}" bindinput="onTotal" />
+        <text class="calc-field__unit">KG</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{result}}" class="calc-result">
+    <view class="calc-result__points">
+      <text class="calc-result__points-num">{{result.points}}</text>
+      <text class="calc-result__points-label">WILKS 2020 SCORE</text>
+    </view>
+    <view class="calc-result__rank">
+      <text>历史群体排名</text>
+      <text class="calc-result__rank-num">#{{place.rank}} / {{place.count}}</text>
+      <text>超过 {{place.percentile}}% 的选手</text>
+    </view>
+  </view>
+
+</view>

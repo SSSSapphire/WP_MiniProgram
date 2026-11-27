@@ -1,0 +1,264 @@
+.history-page {
+  padding-bottom: calc(60rpx + env(safe-area-inset-bottom));
+  background: #F3F2ED;
+}
+
+.history-hero {
+  position: relative;
+  height: 600rpx;
+  overflow: hidden;
+  background: #0C0C0C;
+}
+
+.history-hero__image,
+.history-hero__shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.history-hero__shade {
+  background: linear-gradient(180deg, rgba(12, 12, 12, .36), rgba(12, 12, 12, .92));
+}
+
+.history-nav {
+  position: absolute;
+  left: 30rpx;
+  right: 30rpx;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.history-nav__back {
+  width: 52rpx;
+  height: 52rpx;
+  line-height: 44rpx;
+  text-align: center;
+  color: #FFFFFF;
+  font-size: 46rpx;
+  border: 1rpx solid rgba(255, 255, 255, .6);
+  background: rgba(12, 12, 12, .3);
+}
+
+.history-nav__title {
+  color: #FFFFFF;
+  font-size: 18rpx;
+  font-weight: 700;
+  letter-spacing: 1.4rpx;
+}
+
+.history-hero__content {
+  position: absolute;
+  left: 30rpx;
+  right: 30rpx;
+  bottom: 28rpx;
+}
+
+.history-title {
+  display: block;
+  margin-top: 8rpx;
+  font-family: "Arial Narrow", "PingFang SC", sans-serif;
+  font-size: 108rpx;
+  font-weight: 900;
+  line-height: .85;
+  letter-spacing: -4rpx;
+  color: #FFFFFF;
+}
+
+.history-sub {
+  display: block;
+  margin-top: 14rpx;
+  font-family: "Arial Narrow", sans-serif;
+  font-size: 18rpx;
+  font-weight: 700;
+  letter-spacing: 1.2rpx;
+  color: #D8261B;
+}
+
+.history-stats {
+  display: flex;
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, .3);
+}
+
+.history-stat {
+  flex: 1;
+}
+
+.history-stat__num {
+  display: block;
+  font-family: "Arial Narrow", sans-serif;
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.history-stat__label {
+  display: block;
+  margin-top: 2rpx;
+  font-size: 15rpx;
+  color: #BDB9AE;
+}
+
+.archive-filters {
+  padding: 24rpx 30rpx 0;
+}
+
+.archive-filter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}
+
+.archive-filter-head--month {
+  margin-top: 20rpx;
+}
+
+.archive-filter-head__title {
+  font-size: 22rpx;
+  font-weight: 800;
+  color: #0C0C0C;
+}
+
+.archive-filter-head__en {
+  font-family: "Arial Narrow", sans-serif;
+  font-size: 15rpx;
+  letter-spacing: 1rpx;
+  color: #8A857B;
+}
+
+.archive-chips {
+  margin: 0 -30rpx;
+}
+
+.archive-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 24rpx 30rpx 10rpx;
+  padding-bottom: 8rpx;
+  border-bottom: 1rpx solid #0C0C0C;
+}
+
+.archive-head__title {
+  font-family: "Arial Narrow", "PingFang SC", sans-serif;
+  font-size: 28rpx;
+  font-weight: 900;
+  letter-spacing: .5rpx;
+}
+
+.archive-head__count {
+  font-family: "Arial Narrow", sans-serif;
+  font-size: 17rpx;
+  font-weight: 700;
+  color: #8A857B;
+}
+
+.archive-list {
+  margin: 0 30rpx;
+  background: #FFFFFF;
+  border-top: 1rpx solid #DDD8CD;
+}
+
+.archive-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+  padding: 18rpx 16rpx;
+  border-bottom: 1rpx solid #DDD8CD;
+}
+
+.archive-row__date {
+  flex: 0 0 92rpx;
+  padding-top: 2rpx;
+}
+
+.archive-row__day {
+  display: block;
+  font-family: "Arial Narrow", sans-serif;
+  font-size: 30rpx;
+  font-weight: 900;
+  line-height: 1;
+  color: #D8261B;
+}
+
+.archive-row__year {
+  display: block;
+  margin-top: 4rpx;
+  font-family: "Arial Narrow", sans-serif;
+  font-size: 16rpx;
+  letter-spacing: 1rpx;
+  color: #8A857B;
+}
+
+.archive-row__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.archive-row__name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 24rpx;
+  font-weight: 800;
+  color: #0C0C0C;
+}
+
+.archive-row__place {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 18rpx;
+  color: #57534A;
+}
+
+.archive-row__meta {
+  display: block;
+  margin-top: 3rpx;
+  font-size: 17rpx;
+  color: #8A857B;
+}
+
+.archive-row__tag {
+  flex: 0 0 auto;
+  padding: 3rpx 7rpx;
+  border: 1rpx solid #D8261B;
+  font-family: "Arial Narrow", sans-serif;
+  font-size: 13rpx;
+  font-weight: 800;
+  letter-spacing: .5rpx;
+  color: #D8261B;
+}
+
+
+.source {
+  display: flex;
+  flex-direction: column;
+  gap: 5rpx;
+  margin: 32rpx 30rpx 0;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #D5D2C9;
+}
+
+.source__rule {
+  display: none;
+}
+
+.source__text {
+  color: #57534A;
+  font-size: 18rpx;
+  letter-spacing: .4rpx;
+}
+
+.source__en {
+  color: #A3A097;
+  font-family: "Arial Narrow", "Helvetica Neue", sans-serif;
+  font-size: 14rpx;
+  letter-spacing: 1.5rpx;
+}

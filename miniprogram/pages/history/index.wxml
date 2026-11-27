@@ -1,0 +1,99 @@
+<view class="page history-page">
+  <view class="history-hero">
+    <image class="history-hero__image" src="/assets/photo/p5.jpg" mode="aspectFill" />
+    <view class="history-hero__shade"></view>
+    <view class="status-scrim" style="height: {{statusBarHeight}}px"></view>
+    <view class="history-nav" style="top: {{statusBarHeight + 10}}px">
+      <view class="history-nav__back tap" bindtap="goBack">‹</view>
+      <text class="history-nav__title">WP CHINA / ARCHIVE</text>
+    </view>
+    <view class="history-hero__content">
+      <text class="eyebrow eyebrow--light">WP CHINA / ALL MEETS</text>
+      <text class="history-title">历史赛事</text>
+      <text class="history-sub">2018 — 2026 · {{meta.meets}} MEETS</text>
+      <view class="history-stats">
+        <view class="history-stat">
+          <text class="history-stat__num">{{meta.meets}}</text>
+          <text class="history-stat__label">场赛事</text>
+        </view>
+        <view class="history-stat">
+          <text class="history-stat__num">{{years.length - 1}}</text>
+          <text class="history-stat__label">个年份</text>
+        </view>
+        <view class="history-stat">
+          <text class="history-stat__num">{{totalLifters}}</text>
+          <text class="history-stat__label">参赛人次</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="archive-filters">
+    <view class="archive-filter-head">
+      <text class="archive-filter-head__title">按年份</text>
+      <text class="archive-filter-head__en">YEAR</text>
+    </view>
+    <scroll-view class="chips archive-chips" scroll-x="{{true}}" show-scrollbar="{{false}}">
+      <view class="chips__inner">
+        <view
+          wx:for="{{years}}"
+          wx:key="*this"
+          class="chip {{activeYear === item ? 'chip--on' : ''}}"
+          data-year="{{item}}"
+          bindtap="switchYear"
+        >
+          {{item}}
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="archive-filter-head archive-filter-head--month">
+      <text class="archive-filter-head__title">按月份</text>
+      <text class="archive-filter-head__en">MONTH</text>
+    </view>
+    <scroll-view class="chips archive-chips" scroll-x="{{true}}" show-scrollbar="{{false}}">
+      <view class="chips__inner">
+        <view
+          wx:for="{{months}}"
+          wx:key="*this"
+          class="chip {{activeMonth === item ? 'chip--on' : ''}}"
+          data-month="{{item}}"
+          bindtap="switchMonth"
+        >
+          {{item}}
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="archive-head">
+    <text class="archive-head__title">{{activeYear}} / {{activeMonth}}</text>
+    <text class="archive-head__count">{{resultCount}} MEETS</text>
+  </view>
+
+  <view wx:if="{{resultCount}}" class="archive-list">
+    <view wx:for="{{list}}" wx:key="id" class="archive-row tap" data-id="{{item.id}}" bindtap="openArchive">
+      <view class="archive-row__date">
+        <text class="archive-row__day">{{item.dateLabel}}</text>
+        <text class="archive-row__year">{{item.year}}</text>
+      </view>
+      <view class="archive-row__body">
+        <text class="archive-row__name">{{item.name}}</text>
+        <text class="archive-row__place">{{item.city}} / {{item.provinceLabel || item.province}}</text>
+        <text class="archive-row__meta">{{item.lifters}} 名选手 · {{item.scored}} 名有效成绩</text>
+      </view>
+      <text wx:if="{{item.series}}" class="archive-row__tag">{{item.series === 'WP Asia Pacific Open' ? 'APO' : 'SUMMIT'}}</text>
+    </view>
+  </view>
+
+  <view wx:else class="empty">
+    <text class="empty__title">没有符合条件的赛事</text>
+    <text class="empty__text">切换年份或月份查看</text>
+  </view>
+
+  <view class="source">
+    <view class="source__rule"></view>
+    <text class="source__text">历史成绩 / OPENPOWERLIFTING · WP-CHINA + SUMMIT + APO</text>
+    <text class="source__en">UPDATED / {{meta.updated}}</text>
+  </view>
+</view>

@@ -1,0 +1,149 @@
+<view wx:if="{{venue}}" class="page page--detail venue-detail-page">
+  <view class="status-scrim" style="height: {{statusBarHeight}}px"></view>
+  <view class="hero">
+    <swiper
+      class="hero__swiper"
+      current="{{current}}"
+      circular="{{true}}"
+      duration="360"
+      bindchange="onSwiperChange"
+    >
+      <swiper-item wx:for="{{venue.images}}" wx:key="*this">
+        <image
+          class="hero__image"
+          src="{{item}}"
+          mode="aspectFill"
+          data-src="{{item}}"
+          bindtap="previewImage"
+        />
+      </swiper-item>
+    </swiper>
+    <view class="hero__shade"></view>
+    <view class="hero__back tap" style="top: {{backTop}}px" bindtap="goBack">‹</view>
+    <view class="hero__meta">
+      <text class="hero__tag">{{venue.tag}}</text>
+      <text class="hero__count">{{current + 1}} / {{venue.images.length}}</text>
+    </view>
+  </view>
+
+  <view class="sheet">
+    <view class="sheet__top">
+      <text class="sheet__eyebrow">{{venue.club}}</text>
+      <text class="sheet__year">2026 / CHINA</text>
+    </view>
+
+    <text class="venue-name">{{venue.name}}</text>
+    <text class="venue-en">{{venue.en}}</text>
+
+    <view class="address">
+      <view class="address__pin"></view>
+      <text class="address__text">{{venue.city}} · {{venue.district}} / {{venue.address}}</text>
+    </view>
+
+    <view class="stats">
+      <view wx:for="{{venue.stats}}" wx:key="label" class="stat">
+        <text class="stat__num">{{item.value}}</text>
+        <text class="stat__label">{{item.label}}</text>
+      </view>
+    </view>
+
+    <view class="block">
+      <view class="section-label">
+        <text class="section-label__no">01</text>
+        <text class="section-label__text">场馆介绍</text>
+        <view class="section-label__line"></view>
+      </view>
+      <text wx:if="{{venue.intro.length}}" class="paragraph">{{venue.intro[0]}}</text>
+    </view>
+
+    <view wx:if="{{venue.meets.length}}" class="block">
+      <view class="section-label">
+        <text class="section-label__no">02</text>
+        <text class="section-label__text">2026 赛事</text>
+        <view class="section-label__line"></view>
+      </view>
+      <view
+        wx:for="{{venue.meets}}"
+        wx:key="id"
+        class="meet tap"
+        data-id="{{item.id}}"
+        bindtap="goEvent"
+      >
+        <view class="meet__date">
+          <text class="meet__day">{{item.dateLabel}}</text>
+          <text class="meet__year">{{item.year || '2026'}}</text>
+        </view>
+        <view class="meet__body">
+          <text class="meet__name">{{item.name}}</text>
+          <text class="meet__meta">{{item.metaLabel}}</text>
+        </view>
+        <image class="meet__arrow" src="/assets/icons/arrow-up-right-red.png" />
+      </view>
+    </view>
+
+    <view class="block">
+      <view class="section-label">
+        <text class="section-label__no">03</text>
+        <text class="section-label__text">地理位置</text>
+        <view class="section-label__line"></view>
+      </view>
+      <view class="map-card">
+        <map
+          class="map"
+          latitude="{{venue.lat}}"
+          longitude="{{venue.lng}}"
+          scale="15"
+          markers="{{markers}}"
+        ></map>
+        <view class="map-card__row">
+          <view class="map-card__text">
+            <text class="map-card__label">ADDRESS / 地址</text>
+            <text class="map-card__address">{{venue.address}}</text>
+          </view>
+          <view class="map-card__go tap" bindtap="openLocation">导航<image class="map-card__go-icon" src="/assets/icons/arrow-up-right-white.png" /></view>
+        </view>
+      </view>
+    </view>
+
+    <view id="contact" class="block">
+      <view class="section-label">
+        <text class="section-label__no">04</text>
+        <text class="section-label__text">联系方式</text>
+        <view class="section-label__line"></view>
+      </view>
+      <view class="contact">
+        <view class="contact__copy">
+          <text class="contact__eyebrow">WECHAT / 微信</text>
+          <text class="contact__title">扫码联系</text>
+          <text class="contact__title contact__title--red">{{venue.contactLabel}}</text>
+          <text class="contact__note">{{venue.contactNote}}</text>
+          <view wx:if="{{venue.wechat}}" class="contact__id-row">
+            <text class="contact__id">ID / {{venue.wechat}}</text>
+            <view class="contact__copy-btn tap" bindtap="copyWechat">复制</view>
+          </view>
+        </view>
+        <view class="contact__qr-wrap" bindtap="previewQr">
+          <image class="contact__qr" src="{{venue.qr}}" mode="aspectFit" />
+          <text class="contact__qr-hint">点击放大</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="detail-source">
+      <text>数据来源 / WP CHINA 2026 赛历 · OPENPOWERLIFTING</text>
+      <text>场馆信息以现场与官方发布为准</text>
+    </view>
+  </view>
+
+  <view class="actionbar">
+    <button class="actionbar__share" open-type="share">
+      <text class="actionbar__share-en">SHARE</text>
+      <text class="actionbar__share-cn">分享</text>
+    </button>
+    <view class="actionbar__main tap" bindtap="openLocation">
+      <text>导航到馆</text>
+      <image class="actionbar__arrow" src="/assets/icons/arrow-up-right-white.png" />
+    </view>
+    <view class="actionbar__ghost tap" bindtap="scrollContact">微信咨询</view>
+  </view>
+</view>

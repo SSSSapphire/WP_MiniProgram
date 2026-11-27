@@ -1,0 +1,223 @@
+.athlete-page {
+  min-height: 100vh;
+  padding-bottom: calc(50rpx + env(safe-area-inset-bottom));
+  background: #F3F2ED;
+}
+
+.ath-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 88rpx;
+  padding: 0 30rpx;
+  border-bottom: 1rpx solid #D5D2C9;
+}
+
+.ath-nav__back {
+  position: absolute;
+  top: 50%;
+  left: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52rpx;
+  height: 52rpx;
+  border: 1rpx solid #0C0C0C;
+  background: #FFFFFF;
+  color: #0C0C0C;
+  font-size: 40rpx;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.ath-nav__title {
+  margin-left: 72rpx;
+  color: #57534A;
+  font-family: "Arial Narrow", "Helvetica Neue", sans-serif;
+  font-size: 20rpx;
+  font-weight: 800;
+  letter-spacing: 2rpx;
+}
+
+.ath-head {
+  padding: 34rpx 30rpx 24rpx;
+}
+
+.ath-name {
+  display: block;
+  margin-top: 8rpx;
+  font-family: "Arial Black", "PingFang SC", sans-serif;
+  font-size: 68rpx;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.ath-meta {
+  display: block;
+  margin-top: 12rpx;
+  color: #8A857B;
+  font-size: 22rpx;
+}
+
+.ath-stats {
+  display: flex;
+  margin: 0 30rpx;
+  border-top: 2rpx solid #0C0C0C;
+  border-bottom: 1rpx solid #D5D2C9;
+}
+
+.ath-stat {
+  flex: 1;
+  padding: 18rpx 0;
+  border-right: 1rpx solid #D5D2C9;
+}
+
+.ath-stat:last-child {
+  border-right: 0;
+}
+
+.ath-stat__num {
+  display: block;
+  font-family: "Arial Narrow", sans-serif;
+  font-size: 40rpx;
+  font-weight: 900;
+}
+
+.ath-stat__label {
+  display: block;
+  margin-top: 4rpx;
+  color: #8A857B;
+  font-size: 16rpx;
+}
+
+.ath-list {
+  margin: 34rpx 30rpx 0;
+}
+
+.ath-list__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 12rpx;
+  border-bottom: 2rpx solid #0C0C0C;
+}
+
+.ath-list__title {
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.ath-list__count {
+  color: #8A857B;
+  font-family: "Arial Narrow", sans-serif;
+  font-size: 16rpx;
+  letter-spacing: 1rpx;
+}
+
+.ath-row {
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #D5D2C9;
+}
+
+.ath-row__top {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+}
+
+.ath-row__date {
+  color: #D8261B;
+  font-family: "Arial Narrow", sans-serif;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.ath-row__meet {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #57534A;
+  font-size: 20rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ath-row__main {
+  display: flex;
+  align-items: baseline;
+  margin-top: 7rpx;
+}
+
+.ath-row__class {
+  flex: 0 0 100rpx;
+  color: #8A857B;
+  font-size: 18rpx;
+}
+
+.ath-row__lifts {
+  flex: 1;
+  color: #7D7A72;
+  font-size: 18rpx;
+}
+
+.ath-row__score {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  width: 112rpx;
+}
+
+.ath-row__total {
+  font-family: "Arial Narrow", sans-serif;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.ath-row__unit {
+  margin-left: 3rpx;
+  color: #8A857B;
+  font-size: 14rpx;
+}
+
+.ath-row__foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4rpx;
+}
+
+.ath-row__coef {
+  color: #A3A097;
+  font-family: "Arial Narrow", sans-serif;
+  font-size: 16rpx;
+}
+
+.ath-row__arrow {
+  color: #D8261B;
+  font-size: 16rpx;
+}
+
+.source {
+  display: flex;
+  flex-direction: column;
+  gap: 5rpx;
+  margin: 32rpx 30rpx 0;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #D5D2C9;
+}
+
+.source__rule {
+  display: none;
+}
+
+.source__text {
+  color: #57534A;
+  font-size: 18rpx;
+  letter-spacing: .4rpx;
+}
+
+.source__en {
+  color: #A3A097;
+  font-family: "Arial Narrow", "Helvetica Neue", sans-serif;
+  font-size: 14rpx;
+  letter-spacing: 1.5rpx;
+}

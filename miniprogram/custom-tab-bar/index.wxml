@@ -1,0 +1,15 @@
+<view class="tabbar-shell {{hidden ? 'is-hidden' : ''}}">
+  <view class="tabbar">
+    <view
+      wx:for="{{list}}"
+      wx:key="pagePath"
+      class="tabbar__item {{selected === index ? 'is-on' : ''}}"
+      data-index="{{index}}"
+      bindtap="onSwitch"
+    >
+      <view class="tabbar__mark"></view>
+      <text class="tabbar__cn">{{item.text}}</text>
+      <text class="tabbar__en">{{item.en}}</text>
+    </view>
+  </view>
+</view>

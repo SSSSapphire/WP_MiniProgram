@@ -1,0 +1,157 @@
+<view class="page events-page">
+  <view class="statusbar" style="height: {{statusBarHeight}}px"></view>
+  <view class="statusbar statusbar--fixed" style="height: {{statusBarHeight}}px"></view>
+  <view class="masthead">
+    <image class="masthead__logo" src="/assets/wp/logo.jpg" mode="aspectFit" />
+  </view>
+
+  <view class="hero">
+    <image class="hero__image" src="/assets/photo/p6.jpg" mode="aspectFill" />
+    <view class="hero__shade"></view>
+    <view class="hero__content">
+      <text class="eyebrow eyebrow--light">WP CHINA / COMPETITION</text>
+      <text class="hero__title">赛历</text>
+      <text class="hero__en">2026 REVIEW / 2027 ANNOUNCED</text>
+      <view class="hero__stats">
+        <view class="hero__stat">
+          <text class="hero__stat-num">{{meta.meets}}</text>
+          <text class="hero__stat-label">2026 认证赛</text>
+        </view>
+        <view class="hero__stat">
+          <text class="hero__stat-num">{{meta.lifters}}</text>
+          <text class="hero__stat-label">参赛人次</text>
+        </view>
+        <view class="hero__stat">
+          <text class="hero__stat-num">{{meta.upcoming}}</text>
+          <text class="hero__stat-label">待开赛</text>
+        </view>
+        <view class="hero__stat">
+          <text class="hero__stat-num">{{meta.history}}</text>
+          <text class="hero__stat-label">历史赛事</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="season-bar">
+    <text class="season-bar__left">2026 SEASON</text>
+    <text class="season-bar__right">COMPLETED / 11.27</text>
+  </view>
+
+  <view class="event-tabs">
+    <view class="event-tab {{activeTab === 'upcoming' ? 'is-on' : ''}}" data-tab="upcoming" bindtap="switchStatus">
+      <text class="event-tab__cn">未开始</text>
+      <text class="event-tab__en">{{upcoming.length}} UPCOMING</text>
+    </view>
+    <view class="event-tab {{activeTab === 'past' ? 'is-on' : ''}}" data-tab="past" bindtap="switchStatus">
+      <text class="event-tab__cn">已结束</text>
+      <text class="event-tab__en">{{meta.meets}} COMPLETED</text>
+    </view>
+  </view>
+
+  <block wx:if="{{activeTab === 'upcoming'}}">
+    <view wx:if="{{upcoming.length}}" class="upcoming-list">
+      <view wx:for="{{upcoming}}" wx:key="id" class="upcoming-card tap" data-id="{{item.id}}" bindtap="openUpcoming">
+        <view class="upcoming-card__media">
+          <image class="upcoming-card__image" src="{{item.cover}}" mode="aspectFill" />
+          <view class="upcoming-card__shade"></view>
+          <text class="upcoming-card__state {{item.isClosed ? 'is-closed' : ''}}">{{item.state}}</text>
+          <view class="upcoming-card__date">
+            <text class="upcoming-card__day">{{item.dateLabel}}</text>
+            <text class="upcoming-card__year">{{item.year}}</text>
+          </view>
+        </view>
+        <view class="upcoming-card__body">
+          <text class="upcoming-card__kicker">NEXT ON THE CALENDAR</text>
+          <text class="upcoming-card__name">{{item.name}}</text>
+          <text class="upcoming-card__venue">{{item.venueName}} / {{item.city}} · {{item.province}}</text>
+          <text class="upcoming-card__limit">限额 {{item.limitText}} · {{item.isClosed ? '报名已截止' : '报名中'}}</text>
+          <text class="upcoming-card__intro">{{item.intro}}</text>
+          <view class="upcoming-card__foot">
+            <view>
+              <text class="upcoming-card__open-label">REGISTRATION DEADLINE</text>
+              <text class="upcoming-card__open">{{item.deadlineLabel}}</text>
+            </view>
+            <text class="upcoming-card__count {{item.isClosed ? 'is-closed' : ''}}">{{item.openText}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="upcoming-note">
+        <text class="upcoming-note__rule"></text>
+        <text>WP CHINA 规则：比赛日前 21 天内不接受报名，21 天外可报名。已截止报名但尚未开赛的赛事仍会保留在未开始列表。</text>
+      </view>
+    </view>
+    <view wx:else class="empty">
+      <text class="empty__title">暂无待开赛赛事</text>
+      <text class="empty__text">新赛历更新后将在这里显示</text>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view wx:if="{{resultCount}}" class="season-body">
+      <view wx:if="{{featured}}" class="featured tap" data-id="{{featured.id}}" bindtap="goDetail">
+        <image class="featured__image" src="/assets/photo/p7.jpg" mode="aspectFill" />
+        <view class="featured__shade"></view>
+        <view class="featured__top">
+          <text class="featured__label">LATEST MEET</text>
+          <text class="featured__date">{{featured.dateLabel}}</text>
+        </view>
+        <view class="featured__bottom">
+          <text class="featured__city">{{featured.city}} / {{featured.province}}</text>
+          <text class="featured__name">{{featured.name}}</text>
+          <view class="featured__meta">
+            <text>{{featured.venueName}}</text>
+            <text>{{featured.lifters}} 名选手</text>
+            <text>{{featured.scored}} 名有效成绩</text>
+          </view>
+        </view>
+        <image class="featured__arrow" src="/assets/icons/arrow-up-right-white.png" />
+      </view>
+
+      <view class="list-head">
+        <text class="list-head__title">全部赛事</text>
+        <text class="list-head__count">{{resultCount}} MEETS / 2026</text>
+      </view>
+
+      <view class="event-list">
+        <view
+          wx:for="{{rest}}"
+          wx:key="id"
+          class="event-row tap"
+          data-id="{{item.id}}"
+          bindtap="goDetail"
+        >
+          <view class="event-row__thumb-wrap">
+            <image class="event-row__thumb" src="{{item.cover}}" mode="aspectFill" lazy-load="{{true}}" />
+            <text class="event-row__date">{{item.dateLabel}}</text>
+          </view>
+          <view class="event-row__body">
+            <text class="event-row__name">{{item.name}}</text>
+            <text class="event-row__venue">{{item.venueName}} / {{item.city}}</text>
+            <text class="event-row__meta">{{item.lifters}} 名选手 · {{item.scored}} 名有效成绩</text>
+          </view>
+          <image class="event-row__arrow" src="/assets/icons/arrow-up-right-red.png" />
+        </view>
+      </view>
+
+      <view class="history-link tap" bindtap="openHistory">
+        <view>
+          <text class="history-link__title">历史赛事</text>
+          <text class="history-link__text">{{meta.history}} 场 · 2020—2026 · 按年份 / 月份查询</text>
+        </view>
+        <image class="history-link__arrow" src="/assets/icons/arrow-up-right-red.png" />
+      </view>
+    </view>
+
+    <view wx:else class="empty">
+      <text class="empty__title">暂无比赛</text>
+      <text class="empty__text">查看已结束的 2026 赛事</text>
+    </view>
+  </block>
+
+  <view class="source">
+    <view class="source__rule"></view>
+    <text class="source__text">赛程与成绩来源 / OPENPOWERLIFTING · WP-CHINA · WP</text>
+    <text class="source__en">UPDATED / {{meta.updated}} · {{meta.lifters}} RESULTS</text>
+  </view>
+</view>
