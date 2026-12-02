@@ -14,6 +14,9 @@ Page({
     partners: [],
     editing: null,
     form: {},
+    scheduleYear: String(new Date().getFullYear()),
+    scheduleMessage: '',
+    scheduleBusy: false,
     json: '',
     message: '',
     uploading: false
@@ -83,6 +86,8 @@ Page({
           lat: String(item.lat || ''),
           lng: String(item.lng || ''),
           qr: item.qr || '',
+          annualMeets: String((item.stats && item.stats[1] && item.stats[1].value) || item.annualMeets || ''),
+          historyMeets: String(item.historyCount || item.historyMeets || (item.stats && item.stats[2] && item.stats[2].value) || ''),
           contactLabel: item.contactLabel || '',
           contactNote: item.contactNote || '',
           intro: (item.intro || []).join('\n')
@@ -112,7 +117,14 @@ Page({
           name: item.name || '',
           en: item.en || '',
           field: item.field || '',
-          note: item.note || ''
+          note: item.note || '',
+          cover: item.cover || '',
+          images: (item.images || []).join('\n'),
+          intro: Array.isArray(item.intro) ? item.intro.join('\n') : (item.intro || ''),
+          contactName: item.contactName || '',
+          contactPhone: item.contactPhone || '',
+          contactWechat: item.contactWechat || '',
+          contactLink: item.contactLink || ''
         }
       })
     }
@@ -134,6 +146,10 @@ Page({
       return
     }
     if (editing.type === 'venue') {
+      const current = this.data.venues.find((row) => row.id === editing.id) || {}
+      const annualMeets = Math.max(0, Number(form.annualMeets) || 0)
+      const historyMeets = Math.max(0, Number(form.historyMeets) || 0)
+      const annualLifters = current.stats && current.stats[0] ? current.stats[0].value : '0'
       store.saveVenue(editing.id, {
         name: form.name,
         en: form.en,
@@ -149,6 +165,14 @@ Page({
         lat: Number(form.lat) || 0,
         lng: Number(form.lng) || 0,
         qr: form.qr,
+        annualMeets,
+        historyMeets,
+        historyCount: historyMeets,
+        stats: [
+          { value: String(annualLifters), label: '2026 参赛人次' },
+          { value: String(annualMeets), label: '2026 承办场次' },
+          { value: String(historyMeets), label: '历年承办场次' }
+        ],
         contactLabel: form.contactLabel,
         contactNote: form.contactNote,
         intro: form.intro.split('\n').map((line) => line.trim()).filter(Boolean)
@@ -177,7 +201,14 @@ Page({
         name: form.name,
         en: form.en,
         field: form.field,
-        note: form.note
+        note: form.note,
+        cover: form.cover,
+        images: (form.images || '').split('\n').map((line) => line.trim()).filter(Boolean),
+        intro: (form.intro || '').split('\n').map((line) => line.trim()).filter(Boolean),
+        contactName: form.contactName,
+        contactPhone: form.contactPhone,
+        contactWechat: form.contactWechat,
+        contactLink: form.contactLink
       })
     }
     this.refresh()
@@ -246,6 +277,53 @@ Page({
       },
       fail: () => this.setData({ uploading: false })
     })
+  },
+
+  onScheduleYear(event) {
+    this.setData({ scheduleYear: event.detail.value })
+  },
+
+  chooseSchedule() {
+    if (this.data.scheduleBusy) return
+    wx.chooseMessageFile({
+      count: 1,
+      type: 'file',
+      extension: ['json'],
+      success: (res) => {
+        const file = res.tempFiles && res.tempFiles[0]
+        if (!file) return
+        this.setData({ scheduleBusy: true, scheduleMessage: '正在读取赛程文件…' })
+        wx.getFileSystemManager().readFile({
+          filePath: file.path,
+          encoding: 'utf8',
+          success: (read) => this.importScheduleText(read.data),
+          fail: (error) => this.setData({
+            scheduleBusy: false,
+            scheduleMessage: `读取失败：${error.errMsg || '未知错误'}`
+          })
+        })
+      }
+    })
+  },
+
+  importScheduleText(text) {
+    try {
+      const parsed = JSON.parse(text)
+      const list = Array.isArray(parsed) ? parsed : parsed.events
+      const year = !Array.isArray(parsed) && parsed.year ? parsed.year : this.data.scheduleYear
+      const count = store.importSchedule(list, year)
+      this.refresh()
+      this.setData({
+        scheduleBusy: false,
+        scheduleMessage: `已导入 ${count} 场 ${year} 年赛程；可在「赛事」中继续编辑。`
+      })
+      wx.showToast({ title: `已导入 ${count} 场`, icon: 'success' })
+    } catch (error) {
+      this.setData({
+        scheduleBusy: false,
+        scheduleMessage: `导入失败：${error.message}`
+      })
+    }
   },
 
   exportJson() {

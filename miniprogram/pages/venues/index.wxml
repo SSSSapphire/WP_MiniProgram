@@ -82,24 +82,25 @@
       <text class="sponsors__title">合作伙伴</text>
       <text class="sponsors__en">PARTNERS</text>
     </view>
-    <scroll-view class="sponsor-scroll" scroll-x="{{true}}" show-scrollbar="{{false}}">
-      <view class="sponsor-list">
-        <view wx:for="{{sponsors}}" wx:key="id" class="sponsor-card">
-          <text class="sponsor-card__no">{{item.no}}</text>
-          <text class="sponsor-card__en">{{item.en}}</text>
-          <text class="sponsor-card__name">{{item.name}}</text>
-          <text class="sponsor-card__field">{{item.field}}</text>
+    <view class="sponsor-grid">
+      <view
+        wx:for="{{sponsors}}"
+        wx:key="id"
+        class="sponsor-card tap"
+        data-id="{{item.id}}"
+        bindtap="goPartner"
+      >
+        <view class="sponsor-card__media">
+          <image wx:if="{{item.cover}}" class="sponsor-card__image" src="{{item.cover}}" mode="aspectFill" lazy-load="{{true}}" />
+          <text wx:else class="sponsor-card__mark">{{item.no}}</text>
         </view>
+        <text class="sponsor-card__name">{{item.name}}</text>
+        <text class="sponsor-card__en">{{item.en}}</text>
       </view>
-    </scroll-view>
+    </view>
     <text class="sponsors__note">排名不分先后</text>
   </view>
 
-  <view class="source">
-    <view class="source__rule"></view>
-    <text class="source__text">WP CHINA 赛历 · {{meta.venues}} 个认证场馆 · {{meta.lifters}} 人次</text>
-    <text class="source__en">SOURCE / WP CHINA · OPENPOWERLIFTING</text>
-  </view>
   <view class="admin-entry tap" bindtap="openAdmin">
     <text>数据管理 / ADMIN</text>
     <view class="admin-entry__label"><text>本地内容维护通道</text><image class="admin-entry__arrow" src="/assets/icons/arrow-up-right-red.png" /></view>

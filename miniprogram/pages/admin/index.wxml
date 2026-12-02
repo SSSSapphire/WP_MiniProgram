@@ -52,6 +52,10 @@
             <view class="admin-field admin-field--half"><text class="admin-label">标签</text><input class="admin-input" value="{{form.tag}}" data-field="tag" bindinput="onFormInput" /></view>
             <view class="admin-field admin-field--half"><text class="admin-label">认证 / CLUB</text><input class="admin-input" value="{{form.club}}" data-field="club" bindinput="onFormInput" /></view>
           </view>
+          <view class="admin-row">
+            <view class="admin-field admin-field--half"><text class="admin-label">2026 承办场次</text><input class="admin-input" type="number" value="{{form.annualMeets}}" data-field="annualMeets" bindinput="onFormInput" /></view>
+            <view class="admin-field admin-field--half"><text class="admin-label">历年承办场次</text><input class="admin-input" type="number" value="{{form.historyMeets}}" data-field="historyMeets" bindinput="onFormInput" /></view>
+          </view>
           <view class="admin-field">
             <text class="admin-label">封面 / LOGO 图片路径</text>
             <input class="admin-input" value="{{form.cover}}" data-field="cover" bindinput="onFormInput" placeholder="wxfile:// 或 assets 路径" />
@@ -111,6 +115,28 @@
           <view class="admin-field"><text class="admin-label">名称 / NAME</text><input class="admin-input" value="{{form.name}}" data-field="name" bindinput="onFormInput" /></view>
           <view class="admin-field"><text class="admin-label">领域 / FIELD</text><input class="admin-input" value="{{form.field}}" data-field="field" bindinput="onFormInput" /></view>
           <view class="admin-field"><text class="admin-label">说明 / NOTE</text><input class="admin-input" value="{{form.note}}" data-field="note" bindinput="onFormInput" /></view>
+          <view class="admin-field">
+            <text class="admin-label">品牌封面 / COVER</text>
+            <input class="admin-input" value="{{form.cover}}" data-field="cover" bindinput="onFormInput" placeholder="wxfile:// 或 assets 路径" />
+            <view class="admin-upload-row">
+              <view class="admin-upload tap" data-field="cover" bindtap="pickImage">从相册选择封面</view>
+              <image wx:if="{{form.cover}}" class="admin-image-preview" src="{{form.cover}}" mode="aspectFill" />
+            </view>
+          </view>
+          <view class="admin-field">
+            <text class="admin-label">产品图 / PRODUCTS（每行一个路径）</text>
+            <textarea class="admin-textarea" value="{{form.images}}" data-field="images" bindinput="onFormInput" auto-height="{{true}}" />
+            <view class="admin-upload tap" data-field="images" bindtap="pickImage">添加产品图（可多选）</view>
+          </view>
+          <view class="admin-field"><text class="admin-label">品牌介绍 / INTRO（每行一段）</text><textarea class="admin-textarea" value="{{form.intro}}" data-field="intro" bindinput="onFormInput" auto-height="{{true}}" /></view>
+          <view class="admin-row">
+            <view class="admin-field admin-field--half"><text class="admin-label">联系人</text><input class="admin-input" value="{{form.contactName}}" data-field="contactName" bindinput="onFormInput" /></view>
+            <view class="admin-field admin-field--half"><text class="admin-label">电话</text><input class="admin-input" value="{{form.contactPhone}}" data-field="contactPhone" bindinput="onFormInput" /></view>
+          </view>
+          <view class="admin-row">
+            <view class="admin-field admin-field--half"><text class="admin-label">微信</text><input class="admin-input" value="{{form.contactWechat}}" data-field="contactWechat" bindinput="onFormInput" /></view>
+            <view class="admin-field admin-field--half"><text class="admin-label">链接 / LINK</text><input class="admin-input" value="{{form.contactLink}}" data-field="contactLink" bindinput="onFormInput" /></view>
+          </view>
         </block>
 
         <view class="admin-actions">
@@ -157,6 +183,19 @@
     </block>
 
     <view wx:if="{{tab === 'json'}}" class="admin-json">
+      <view class="admin-schedule">
+        <view class="admin-schedule__head">
+          <text class="admin-schedule__title">年度赛程上传</text>
+          <text class="admin-schedule__en">SCHEDULE IMPORT</text>
+        </view>
+        <view class="admin-row">
+          <view class="admin-field admin-field--half"><text class="admin-label">赛程年份</text><input class="admin-input" type="number" value="{{scheduleYear}}" bindinput="onScheduleYear" placeholder="2027" /></view>
+          <view class="admin-schedule__action tap" bindtap="chooseSchedule">{{scheduleBusy ? '读取中…' : '选择 JSON 文件'}}</view>
+        </view>
+        <text class="admin-schedule__hint">格式：{ "year": 2027, "events": [{ "name": "赛事名称", "date": "2027-01-10", "venueName": "场馆", "limit": 48 }] }</text>
+        <text wx:if="{{scheduleMessage}}" class="admin-schedule__message">{{scheduleMessage}}</text>
+      </view>
+
       <view class="admin-actions admin-actions--top">
         <view class="admin-btn admin-btn--light tap" bindtap="exportJson">生成 JSON</view>
         <view class="admin-btn admin-btn--light tap" bindtap="copyJson">复制</view>

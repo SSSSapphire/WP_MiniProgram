@@ -881,10 +881,13 @@ def main():
                 meet["metaLabel"] = f"{meet['lifters']} 名选手"
         completed = [m for m in venue["meets"] if m.get("status") != "未开始"]
         history_count = history_count_for_venue(venue, history)
+        annual_meets = len([m for m in venue["meets"] if m["date"].startswith("2026")])
         venue["historyCount"] = history_count
+        venue["annualMeets"] = annual_meets
+        venue["historyMeets"] = history_count
         venue["stats"] = [
             {"value": str(sum(m["lifters"] for m in completed)), "label": "2026 参赛人次"},
-            {"value": str(len([m for m in venue["meets"] if m["date"].startswith("2026")])), "label": "2026 承办场次"},
+            {"value": str(annual_meets), "label": "2026 承办场次"},
             {"value": str(history_count), "label": "历年承办场次"},
         ]
         venue["latestMeet"] = venue["meets"][0] if venue["meets"] else None

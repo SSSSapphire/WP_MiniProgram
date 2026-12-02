@@ -4,6 +4,7 @@
     "pages/events/index",
     "pages/rankings/index",
     "pages/venue-detail/index",
+    "pages/partner/index",
     "pages/event-detail/index",
     "pages/athlete/index",
     "pages/calculator/index",

@@ -357,3 +357,63 @@
   font-size: 20rpx;
   text-align: center;
 }
+
+/* annual schedule import */
+.admin-schedule {
+  padding: 22rpx 24rpx;
+  margin-bottom: 22rpx;
+  border: 1rpx solid #0C0C0C;
+  background: #F4F1E8;
+}
+
+.admin-schedule__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}
+
+.admin-schedule__title {
+  font-size: 25rpx;
+  font-weight: 900;
+  color: #0C0C0C;
+}
+
+.admin-schedule__en {
+  font-family: "Arial Narrow", sans-serif;
+  font-size: 13rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  color: #8A857B;
+}
+
+.admin-schedule__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end;
+  height: 64rpx;
+  margin-bottom: 18rpx;
+  padding: 0 18rpx;
+  font-size: 20rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: #0C0C0C;
+}
+
+.admin-schedule__hint {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 18rpx;
+  line-height: 1.55;
+  color: #8A857B;
+  word-break: break-all;
+}
+
+.admin-schedule__message {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 19rpx;
+  line-height: 1.5;
+  color: #D8261B;
+}

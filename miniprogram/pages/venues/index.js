@@ -57,6 +57,11 @@ Page({
     wx.navigateTo({ url: `/pages/venue-detail/index?id=${id}` })
   },
 
+  goPartner(event) {
+    const id = event.currentTarget.dataset.id
+    wx.navigateTo({ url: `/pages/partner/index?id=${id}` })
+  },
+
   openAdmin() {
     wx.navigateTo({ url: '/pages/admin/index' })
   },

@@ -1,0 +1,106 @@
+<view class="page">
+  <view class="status-scrim" style="height: {{statusBarHeight}}px"></view>
+
+  <view class="hero">
+    <image wx:if="{{partner.cover}}" class="hero__image" src="{{partner.cover}}" mode="aspectFill" />
+    <view wx:else class="hero__blank">
+      <text class="hero__blank-no">{{partner.no}}</text>
+      <text class="hero__blank-en">{{partner.en}}</text>
+    </view>
+    <view class="hero__shade"></view>
+
+    <view class="hero__nav" style="top: {{backTop}}px">
+      <view class="hero__back tap" bindtap="goBack">←</view>
+      <text class="hero__nav-label">WP CHINA / PARTNER</text>
+    </view>
+
+    <view class="hero__body">
+      <text class="eyebrow eyebrow--light">OFFICIAL PARTNER</text>
+      <text class="hero__name">{{partner.name}}</text>
+      <text class="hero__en">{{partner.en}}</text>
+    </view>
+  </view>
+
+  <view class="sheet">
+    <view class="partner-meta">
+      <text class="partner-meta__field">{{partner.field}}</text>
+      <text class="partner-meta__no">NO. {{partner.no}}</text>
+    </view>
+
+    <view class="block">
+      <view class="section-label">
+        <text class="section-label__no">01</text>
+        <text class="section-label__text">品牌介绍</text>
+        <text class="section-label__en">BRAND</text>
+      </view>
+      <view wx:for="{{intro}}" wx:key="*this" class="copy">
+        <text>{{item}}</text>
+      </view>
+      <view wx:if="{{!intro.length}}" class="copy copy--muted">
+        <text>{{partner.note || '品牌介绍待补充。'}}</text>
+      </view>
+    </view>
+
+    <view class="block">
+      <view class="section-label">
+        <text class="section-label__no">02</text>
+        <text class="section-label__text">产品展示</text>
+        <text class="section-label__en">PRODUCTS</text>
+      </view>
+      <view wx:if="{{images.length}}" class="product-grid">
+        <image
+          wx:for="{{images}}"
+          wx:key="*this"
+          class="product-grid__image"
+          src="{{item}}"
+          mode="aspectFill"
+          data-src="{{item}}"
+          bindtap="previewImage"
+        />
+      </view>
+      <view wx:else class="empty-card">
+        <text class="empty-card__title">产品图片待上传</text>
+        <text class="empty-card__text">可在数据管理后台「合作伙伴」中设置封面与产品图。</text>
+      </view>
+    </view>
+
+    <view class="block">
+      <view class="section-label">
+        <text class="section-label__no">03</text>
+        <text class="section-label__text">联系合作</text>
+        <text class="section-label__en">CONTACT</text>
+      </view>
+
+      <view wx:if="{{partner.contactName}}" class="contact-row">
+        <text class="contact-row__label">联系人</text>
+        <text class="contact-row__value">{{partner.contactName}}</text>
+      </view>
+      <view wx:if="{{partner.contactPhone}}" class="contact-row">
+        <text class="contact-row__label">电话</text>
+        <text class="contact-row__value">{{partner.contactPhone}}</text>
+        <view class="contact-row__action tap" data-value="{{partner.contactPhone}}" bindtap="callPhone">拨号</view>
+      </view>
+      <view wx:if="{{partner.contactWechat}}" class="contact-row">
+        <text class="contact-row__label">微信</text>
+        <text class="contact-row__value">{{partner.contactWechat}}</text>
+        <view class="contact-row__action tap" data-value="{{partner.contactWechat}}" bindtap="copyText">复制</view>
+      </view>
+      <view wx:if="{{partner.contactLink}}" class="contact-row contact-row--link">
+        <text class="contact-row__label">链接</text>
+        <text class="contact-row__value">{{partner.contactLink}}</text>
+        <view class="contact-row__action tap" data-value="{{partner.contactLink}}" bindtap="copyText">复制</view>
+      </view>
+
+      <view wx:if="{{!partner.contactName && !partner.contactPhone && !partner.contactWechat && !partner.contactLink}}" class="empty-card">
+        <text class="empty-card__title">联系方式待补充</text>
+        <text class="empty-card__text">可在数据管理后台填写联系人、电话、微信或链接。</text>
+      </view>
+    </view>
+
+    <view class="source">
+      <view class="source__rule"></view>
+      <text class="source__text">WP CHINA 合作伙伴 · 排名不分先后</text>
+      <text class="source__en"> / SOURCE / WP CHINA</text>
+    </view>
+  </view>
+</view>
