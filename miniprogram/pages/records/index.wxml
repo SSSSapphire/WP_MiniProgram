@@ -92,8 +92,24 @@
     </view>
   </view>
 
-  <view class="source">
-    <text class="source__en">SOURCE / WORLDPOWERLIFTING.COM · WORLDPOWERLIFTINGCHINA.COM</text>
-    <text class="source__en">OFFICIAL RECORDS · RULEBOOK 2026 CLASSES</text>
+  <view class="record-foot">
+    <view class="record-foot__head">
+      <text class="record-foot__title">数据来源</text>
+      <text class="record-foot__en">SOURCE / 2026</text>
+    </view>
+    <view class="record-foot__grid">
+      <view class="record-foot__row">
+        <text class="record-foot__label">世界纪录</text>
+        <text class="record-foot__value">World Powerlifting</text>
+      </view>
+      <view class="record-foot__row">
+        <text class="record-foot__label">全国纪录</text>
+        <text class="record-foot__value">WP China 官方纪录表</text>
+      </view>
+      <view class="record-foot__row">
+        <text class="record-foot__label">级别标准</text>
+        <text class="record-foot__value">Rulebook 2026</text>
+      </view>
+    </view>
   </view>
 </view>

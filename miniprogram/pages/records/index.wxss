@@ -321,3 +321,57 @@
   padding: 0;
   font-size: 22rpx;
 }
+
+.record-foot {
+  margin: 34rpx 30rpx 56rpx;
+  padding-top: 18rpx;
+  border-top: 2rpx solid #0C0C0C;
+}
+
+.record-foot__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.record-foot__title {
+  font-size: 24rpx;
+  font-weight: 800;
+  letter-spacing: 1rpx;
+  color: #0C0C0C;
+}
+
+.record-foot__en {
+  font-family: "Arial Narrow", "Helvetica Neue", sans-serif;
+  font-size: 14rpx;
+  font-weight: 700;
+  letter-spacing: 1.6rpx;
+  color: #8A857B;
+}
+
+.record-foot__grid {
+  margin-top: 14rpx;
+}
+
+.record-foot__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 9rpx 0;
+  border-bottom: 1rpx solid #D8D4C8;
+}
+
+.record-foot__row:last-child {
+  border-bottom: 0;
+}
+
+.record-foot__label {
+  font-size: 18rpx;
+  color: #8A857B;
+}
+
+.record-foot__value {
+  font-size: 20rpx;
+  font-weight: 600;
+  color: #0C0C0C;
+}

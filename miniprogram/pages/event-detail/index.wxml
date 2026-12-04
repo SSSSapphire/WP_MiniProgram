@@ -119,7 +119,7 @@
         <view class="result-row__athlete">
           <view class="result-row__name-line">
             <text class="result-row__name">{{item.name}}</text>
-            <text class="result-row__class">{{item.sex === 'M' ? '男子' : '女子'}} / {{item.class}} KG</text>
+            <text class="result-row__class">{{item.sex === 'M' ? '男子' : '女子'}} / {{item.class}} KG · 体重 {{item.bw || '—'}} KG</text>
           </view>
           <text class="result-row__lifts">深蹲 {{item.squat || '—'}} · 卧推 {{item.bench || '—'}} · 硬拉 {{item.deadlift || '—'}}</text>
         </view>
