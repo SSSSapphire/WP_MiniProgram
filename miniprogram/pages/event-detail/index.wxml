@@ -1,10 +1,10 @@
 <view wx:if="{{event}}" class="page page--detail event-detail-page">
-  <view class="status-scrim" style="height: {{statusBarHeight}}px"></view>
   <view class="hero" bindtap="previewCover">
-    <image class="hero__image" src="{{venue ? venue.images[1] : event.cover}}" mode="aspectFill" />
+    <image class="hero__bg" src="{{venue ? venue.images[1] : event.cover}}" mode="aspectFill" />
+    <image class="hero__image" src="{{venue ? venue.images[1] : event.cover}}" mode="aspectFit" />
     <view class="hero__shade"></view>
     <view class="hero__back tap" style="top: {{backTop}}px" bindtap="goBack">‹</view>
-    <view class="hero__top">
+    <view class="hero__top" style="top: {{backTop}}px">
       <text class="hero__label">WP CHINA SANCTIONED EVENT</text>
       <text class="hero__status">{{event.status}}</text>
     </view>
@@ -75,9 +75,22 @@
       </view>
     </view>
 
-    <view class="block">
+    <view wx:if="{{event.prize}}" class="block">
       <view class="section-label">
         <text class="section-label__no">02</text>
+        <text class="section-label__text">奖品设置</text>
+        <view class="section-label__line"></view>
+      </view>
+      <view class="prize-card">
+        <text class="prize-card__label">PRIZE / 赛事奖励</text>
+        <text class="prize-card__text">{{event.prize}}</text>
+        <text class="prize-card__note">奖品内容可在数据管理后台修改；最终以赛事公告为准。</text>
+      </view>
+    </view>
+
+    <view class="block">
+      <view class="section-label">
+        <text class="section-label__no">03</text>
         <text class="section-label__text">比赛成绩</text>
         <view class="section-label__line"></view>
       </view>

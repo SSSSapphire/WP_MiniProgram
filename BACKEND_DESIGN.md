@@ -54,6 +54,7 @@
   "wechat": "h1076983407",
   "phone": "",
   "cover": "cloud://.../venues/nanchang-binchen.jpg",
+  "portrait": "cloud://.../venues/nanchang-binchen-portrait.jpg",
   "images": ["cloud://.../venues/nanchang-binchen-2.jpg"],
   "qr": "cloud://.../qr/wpchina.png",
   "annualMeets": 2,
@@ -89,6 +90,7 @@
   "lifters": 48,
   "scored": 0,
   "intro": "...",
+  "prize": "各级别前三名奖杯/奖牌/证书；全场 Wilks 2020 冠军奖品；完赛证书。",
   "results": [],
   "updatedAt": "..."
 }

@@ -352,6 +352,13 @@ UPCOMING = [
     },
 ]
 
+for _upcoming in UPCOMING:
+    _upcoming["prize"] = (
+        "奖品设置将在赛前公布：各体重级别前三名颁发奖杯、奖牌与认证证书，"
+        "全场 Wilks 2020 最高分选手获得合作品牌奖品；所有完赛选手获得完赛证书。"
+        "具体奖品与发放方式以赛事公告为准。"
+    )
+
 UPCOMING.sort(key=lambda item: item["date"])
 
 PROVINCE_CN = {
@@ -515,6 +522,14 @@ def merge_near_duplicates(groups):
     return merged
 
 
+def prize_for(name, city):
+    return (
+        f"{name}奖品设置：各体重级别前三名颁发奖杯、奖牌与 WP CHINA 认证证书；"
+        f"全场 Wilks 2020 最高分选手获得合作品牌奖品与全场冠军证书；"
+        f"所有完成三项的选手获得完赛证书。{city}站具体奖品、数量与发放方式以赛前公告为准。"
+    )
+
+
 def build_events(venue_by_id):
     events = []
     for meet in OPL:
@@ -577,6 +592,7 @@ def build_events(venue_by_id):
             "bestTotal": max([r["total"] for r in ranked] or [0]),
             "sourceUrl": meet.get("url", ""),
             "status": "已结束",
+            "prize": prize_for(DISPLAY_NAME[date], venue["city"]),
             "intro": f"2026 年 {int(date[5:7])} 月 {int(date[8:10])} 日，{DISPLAY_NAME[date]}在{venue['city']}的{venue['name']}举行，共 {len(results)} 名选手参赛。",
         }
         events.append(event)

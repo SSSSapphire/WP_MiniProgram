@@ -1,0 +1,105 @@
+<view class="page kit-page">
+  <view class="kit-hero">
+    <image class="kit-hero__image" src="/assets/photo/p3.jpg" mode="aspectFill" />
+    <view class="kit-hero__shade"></view>
+    <view class="kit-nav" style="top: {{backTop}}px">
+      <view class="kit-nav__back tap" bindtap="goBack">‹</view>
+      <text class="kit-nav__title">WP CHINA / VENUE KIT</text>
+    </view>
+    <view class="kit-hero__content">
+      <text class="kit-eyebrow">WP CHINA / PARTNER GYM</text>
+      <text class="kit-title">场馆材料</text>
+      <text class="kit-sub">TEXT · IMAGE · FORMAT · RATIO</text>
+      <text class="kit-hero__note">用于场馆认证、场馆卡片与详情页上线</text>
+    </view>
+  </view>
+
+  <view class="kit-body">
+    <view class="kit-intro">
+      <text class="kit-intro__title">准备材料前，请先确认</text>
+      <text class="kit-intro__text">所有图片需为场馆自有版权或已获得授权；人物照片需确认肖像权。材料不完整时，场馆可先上线基础信息，但认证标识与赛事展示会延后。</text>
+    </view>
+
+    <view class="kit-section">
+      <view class="section-label">
+        <text class="section-label__no">01</text>
+        <text class="section-label__text">文字资料</text>
+        <view class="section-label__line"></view>
+      </view>
+      <view class="kit-docs">
+        <view wx:for="{{docs}}" wx:key="*this" class="kit-doc">
+          <text class="kit-doc__dot"></text>
+          <text class="kit-doc__text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="kit-section">
+      <view class="section-label">
+        <text class="section-label__no">02</text>
+        <text class="section-label__text">图片规格</text>
+        <view class="section-label__line"></view>
+      </view>
+      <view class="kit-specs">
+        <view wx:for="{{specs}}" wx:key="no" class="kit-spec">
+          <view class="kit-spec__head">
+            <text class="kit-spec__no">{{item.no}}</text>
+            <text class="kit-spec__type">{{item.type}}</text>
+            <text class="kit-spec__format">{{item.format}}</text>
+          </view>
+          <view class="kit-spec__meta">
+            <view class="kit-spec__metric">
+              <text class="kit-spec__metric-label">比例</text>
+              <text class="kit-spec__metric-value">{{item.ratio}}</text>
+            </view>
+            <view class="kit-spec__metric kit-spec__metric--wide">
+              <text class="kit-spec__metric-label">最小尺寸 / 体积</text>
+              <text class="kit-spec__metric-value">{{item.size}}</text>
+            </view>
+          </view>
+          <text class="kit-spec__note">{{item.note}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="kit-section">
+      <view class="section-label">
+        <text class="section-label__no">03</text>
+        <text class="section-label__text">比例示例</text>
+        <view class="section-label__line"></view>
+      </view>
+      <view class="kit-examples">
+        <view wx:for="{{examples}}" wx:key="label" class="kit-example" data-src="{{item.src}}" bindtap="previewImage">
+          <image class="kit-example__image" src="{{item.src}}" mode="aspectFill" />
+          <text class="kit-example__label">{{item.label}}</text>
+        </view>
+      </view>
+      <text class="kit-hint">点击示例可查看原图；实际提交请使用原始高清文件，不要从小程序截图。</text>
+    </view>
+
+    <view class="kit-section">
+      <view class="section-label">
+        <text class="section-label__no">04</text>
+        <text class="section-label__text">提交方式</text>
+        <view class="section-label__line"></view>
+      </view>
+      <text class="kit-paragraph">将文字资料整理为 Word / 纯文本，图片按「场馆名-类型-序号」命名后打包为 ZIP，通过 WP CHINA 官方微信提交；也可由管理员在「数据管理」中直接录入。</text>
+      <view class="kit-actions">
+        <view class="kit-action kit-action--dark tap" bindtap="copyChecklist">复制材料清单</view>
+        <view class="kit-action tap" bindtap="openAdmin">进入数据管理</view>
+      </view>
+      <view class="kit-contact">
+        <image class="kit-contact__qr" src="/assets/wp/wpchina-qr.png" mode="aspectFit" bindtap="previewQr" />
+        <view class="kit-contact__body">
+          <text class="kit-contact__title">WP CHINA 官方微信</text>
+          <text class="kit-contact__text">扫码提交材料或咨询场馆认证；添加时备注「场馆名称 + 场馆认证」。</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="kit-footer">
+      <text>相关 / 关于 WP · 加入 WP · WP 规则</text>
+      <text class="kit-footer__link tap" bindtap="openAbout">查看关于 WP →</text>
+    </view>
+  </view>
+</view>

@@ -82,6 +82,7 @@ Page({
           tag: item.tag || '',
           club: item.club || '',
           cover: item.cover || '',
+          portrait: item.portrait || '',
           images: (item.images || []).join('\n'),
           lat: String(item.lat || ''),
           lng: String(item.lng || ''),
@@ -106,6 +107,7 @@ Page({
           bestTotal: String(item.bestTotal || 0),
           limit: String(item.limit || 0),
           cover: item.cover || '',
+          prize: item.prize || '',
           intro: item.intro || ''
         }
       })
@@ -161,6 +163,7 @@ Page({
         tag: form.tag,
         club: form.club,
         cover: form.cover,
+        portrait: form.portrait,
         images: form.images.split('\n').map((line) => line.trim()).filter(Boolean),
         lat: Number(form.lat) || 0,
         lng: Number(form.lng) || 0,
@@ -193,6 +196,7 @@ Page({
         bestTotal: Number(form.bestTotal) || 0,
         limit: Number(form.limit) || 0,
         cover: form.cover,
+        prize: form.prize,
         intro: form.intro
       })
     } else {

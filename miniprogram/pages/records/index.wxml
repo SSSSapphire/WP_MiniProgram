@@ -2,7 +2,6 @@
   <view class="records-hero">
     <image class="records-hero__image" src="/assets/photo/p2.jpg" mode="aspectFill" />
     <view class="records-hero__shade"></view>
-    <view class="status-scrim" style="height: {{statusBarHeight}}px"></view>
     <view class="records-nav" style="top: {{statusBarHeight + 10}}px">
       <view class="records-nav__back tap" bindtap="goBack">‹</view>
       <text class="records-nav__title">WP CHINA / RECORDS</text>

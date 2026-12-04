@@ -1,0 +1,118 @@
+<view class="page about-page">
+  <view class="about-hero">
+    <image class="about-hero__image" src="/assets/photo/p1.jpg" mode="aspectFill" />
+    <view class="about-hero__shade"></view>
+    <view class="about-nav" style="top: {{backTop}}px">
+      <view class="about-nav__back tap" bindtap="goBack">‹</view>
+      <text class="about-nav__title">WP CHINA / ABOUT</text>
+    </view>
+    <view class="about-hero__content">
+      <text class="about-eyebrow">WORLD POWERLIFTING</text>
+      <text class="about-title">关于 WP</text>
+      <text class="about-sub">ABOUT · JOIN · RULES</text>
+      <view class="about-tags">
+        <text>RAW</text>
+        <text>3 LIFTS</text>
+        <text>WILKS 2020</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="about-body">
+    <view class="about-section">
+      <view class="section-label">
+        <text class="section-label__no">01</text>
+        <text class="section-label__text">WP 简介</text>
+        <view class="section-label__line"></view>
+      </view>
+      <text class="about-paragraph">World Powerlifting（WP）是面向全球的力量举组织，比赛采用深蹲、卧推、硬拉三项，按性别、体重级别和年龄组分组。WP China 负责中国区的赛事认证、场馆合作、运动员排名与纪录管理。</text>
+      <text class="about-paragraph">小程序收录 WP China 认证场馆、2026 赛季赛事、历史赛事、运动员排名与公开纪录，数据来源于 WP China、OpenPowerlifting 及官方纪录表。</text>
+      <view class="about-facts">
+        <view class="about-fact">
+          <text class="about-fact__value">3</text>
+          <text class="about-fact__label">比赛项目</text>
+        </view>
+        <view class="about-fact">
+          <text class="about-fact__value">8</text>
+          <text class="about-fact__label">男女各 8 个级别</text>
+        </view>
+        <view class="about-fact">
+          <text class="about-fact__value">2020</text>
+          <text class="about-fact__label">Wilks 系数版本</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="about-section">
+      <view class="section-label">
+        <text class="section-label__no">02</text>
+        <text class="section-label__text">加入 WP</text>
+        <view class="section-label__line"></view>
+      </view>
+      <view class="about-steps">
+        <view wx:for="{{steps}}" wx:key="title" class="about-step">
+          <text class="about-step__no">0{{index + 1}}</text>
+          <view class="about-step__body">
+            <text class="about-step__title">{{item.title}}</text>
+            <text class="about-step__text">{{item.text}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="about-cta tap" bindtap="previewQr">
+        <view>
+          <text class="about-cta__title">联系 WP CHINA 官方微信</text>
+          <text class="about-cta__sub">扫码咨询运动员、场馆与赛事合作</text>
+        </view>
+        <image class="about-cta__arrow" src="/assets/icons/arrow-up-right-white.png" />
+      </view>
+    </view>
+
+    <view class="about-section">
+      <view class="section-label">
+        <text class="section-label__no">03</text>
+        <text class="section-label__text">WP 规则摘要</text>
+        <view class="section-label__line"></view>
+      </view>
+      <view class="about-rules">
+        <view wx:for="{{rules}}" wx:key="label" class="about-rule">
+          <text class="about-rule__label">{{item.label}}</text>
+          <text class="about-rule__value">{{item.value}}</text>
+        </view>
+      </view>
+      <text class="about-note">完整规则以 WP RULEBOOK 1 JAN 2026 为准；规则书自 2026 年 1 月 1 日生效。</text>
+      <view class="about-actions">
+        <view class="about-action tap" bindtap="openRecords">查看全国纪录</view>
+        <view class="about-action tap" bindtap="openCalculator">Wilks 计算器</view>
+      </view>
+    </view>
+
+    <view class="about-section">
+      <view class="section-label">
+        <text class="section-label__no">04</text>
+        <text class="section-label__text">官方渠道</text>
+        <view class="section-label__line"></view>
+      </view>
+      <view class="about-links">
+        <view wx:for="{{links}}" wx:key="url" class="about-link tap" data-url="{{item.url}}" bindtap="copyLink">
+          <view>
+            <text class="about-link__label">{{item.label}}</text>
+            <text class="about-link__en">{{item.en}}</text>
+          </view>
+          <text class="about-link__copy">复制链接</text>
+        </view>
+      </view>
+      <view class="about-qr">
+        <image class="about-qr__image" src="/assets/wp/wpchina-qr.png" mode="aspectFit" bindtap="previewQr" />
+        <view class="about-qr__body">
+          <text class="about-qr__title">WP CHINA 官方微信</text>
+          <text class="about-qr__text">点击二维码可放大；加入 WP、场馆认证与赛事咨询均从官方渠道开始。</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="about-source">
+      <text>资料 / WORLD POWERLIFTING · WP CHINA · WP RULEBOOK 2026</text>
+      <text>UPDATED / 2026.12</text>
+    </view>
+  </view>
+</view>

@@ -65,6 +65,14 @@
             </view>
           </view>
           <view class="admin-field">
+            <text class="admin-label">竖版头图 / PORTRAIT（3:4，可选）</text>
+            <input class="admin-input" value="{{form.portrait}}" data-field="portrait" bindinput="onFormInput" placeholder="wxfile:// 或 assets 路径" />
+            <view class="admin-upload-row">
+              <view class="admin-upload tap" data-field="portrait" bindtap="pickImage">从相册选择竖图</view>
+              <image wx:if="{{form.portrait}}" class="admin-image-preview admin-image-preview--portrait" src="{{form.portrait}}" mode="aspectFill" />
+            </view>
+          </view>
+          <view class="admin-field">
             <text class="admin-label">宣传图 / GALLERY（每行一个路径）</text>
             <textarea class="admin-textarea" value="{{form.images}}" data-field="images" bindinput="onFormInput" auto-height="{{true}}" />
             <view class="admin-upload tap" data-field="images" bindtap="pickImage">添加宣传图（可多选）</view>
@@ -105,6 +113,7 @@
             <view class="admin-field admin-field--half"><text class="admin-label">封面路径</text><input class="admin-input" value="{{form.cover}}" data-field="cover" bindinput="onFormInput" /></view>
           </view>
           <view class="admin-field"><text class="admin-label">简介 / INTRO</text><textarea class="admin-textarea" value="{{form.intro}}" data-field="intro" bindinput="onFormInput" auto-height="{{true}}" /></view>
+          <view class="admin-field"><text class="admin-label">奖品设置 / PRIZE（文字）</text><textarea class="admin-textarea" value="{{form.prize}}" data-field="prize" bindinput="onFormInput" auto-height="{{true}}" placeholder="各级别前三奖品、全场奖品、完赛证书等" placeholder-class="admin-placeholder" /></view>
         </block>
 
         <block wx:else>

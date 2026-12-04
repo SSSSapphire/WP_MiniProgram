@@ -2,7 +2,6 @@
   <view class="history-hero">
     <image class="history-hero__image" src="/assets/photo/p5.jpg" mode="aspectFill" />
     <view class="history-hero__shade"></view>
-    <view class="status-scrim" style="height: {{statusBarHeight}}px"></view>
     <view class="history-nav" style="top: {{statusBarHeight + 10}}px">
       <view class="history-nav__back tap" bindtap="goBack">‹</view>
       <text class="history-nav__title">WP CHINA / ARCHIVE</text>

@@ -101,6 +101,23 @@
     <text class="sponsors__note">排名不分先后</text>
   </view>
 
+  <view class="about-links">
+    <view class="about-link tap" bindtap="openAbout">
+      <view class="about-link__body">
+        <text class="about-link__title">关于 WP</text>
+        <text class="about-link__sub">ABOUT / JOIN / RULES</text>
+      </view>
+      <image class="about-link__arrow" src="/assets/icons/arrow-up-right-red.png" />
+    </view>
+    <view class="about-link tap" bindtap="openVenueKit">
+      <view class="about-link__body">
+        <text class="about-link__title">场馆材料清单</text>
+        <text class="about-link__sub">VENUE KIT / FORMAT / RATIO</text>
+      </view>
+      <image class="about-link__arrow" src="/assets/icons/arrow-up-right-red.png" />
+    </view>
+  </view>
+
   <view class="admin-entry tap" bindtap="openAdmin">
     <text>数据管理 / ADMIN</text>
     <view class="admin-entry__label"><text>本地内容维护通道</text><image class="admin-entry__arrow" src="/assets/icons/arrow-up-right-red.png" /></view>

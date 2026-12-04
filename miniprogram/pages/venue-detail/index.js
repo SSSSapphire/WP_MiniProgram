@@ -11,7 +11,11 @@ Page({
   },
 
   onLoad(options) {
-    const venue = getVenue(options.id) || getVenue('jiaxing-lixing')
+    const found = getVenue(options.id) || getVenue('jiaxing-lixing')
+    const images = (found.portrait
+      ? [found.portrait].concat((found.images || []).filter((src) => src !== found.portrait))
+      : (found.images || [])).filter(Boolean)
+    const venue = { ...found, images }
     this.setData({
       venue,
       markers: [{

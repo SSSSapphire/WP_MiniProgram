@@ -5,6 +5,8 @@
     "pages/rankings/index",
     "pages/venue-detail/index",
     "pages/partner/index",
+    "pages/about/index",
+    "pages/venue-kit/index",
     "pages/event-detail/index",
     "pages/athlete/index",
     "pages/calculator/index",

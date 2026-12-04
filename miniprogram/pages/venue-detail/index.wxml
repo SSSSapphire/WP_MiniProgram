@@ -1,5 +1,4 @@
 <view wx:if="{{venue}}" class="page page--detail venue-detail-page">
-  <view class="status-scrim" style="height: {{statusBarHeight}}px"></view>
   <view class="hero">
     <swiper
       class="hero__swiper"
@@ -9,10 +8,11 @@
       bindchange="onSwiperChange"
     >
       <swiper-item wx:for="{{venue.images}}" wx:key="*this">
+        <image class="hero__bg" src="{{item}}" mode="aspectFill" />
         <image
           class="hero__image"
           src="{{item}}"
-          mode="aspectFill"
+          mode="aspectFit"
           data-src="{{item}}"
           bindtap="previewImage"
         />
