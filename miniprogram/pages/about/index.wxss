@@ -348,3 +348,62 @@
   line-height: 1.6;
   letter-spacing: .4rpx;
 }
+
+.about-title--long {
+  font-size: 56rpx;
+  line-height: 1.12;
+  letter-spacing: -1rpx;
+}
+
+.wp-contact {
+  margin-top: 24rpx;
+  padding: 26rpx 24rpx;
+  background: #0C0C0C;
+}
+
+.wp-contact__label {
+  display: block;
+  color: #D8261B;
+  font-size: 16rpx;
+  font-weight: 800;
+  letter-spacing: 1.6rpx;
+}
+
+.wp-contact__phone {
+  display: block;
+  margin-top: 12rpx;
+  color: #FFFFFF;
+  font-family: "Arial Narrow", "Helvetica Neue", sans-serif;
+  font-size: 44rpx;
+  font-weight: 800;
+  letter-spacing: 1rpx;
+}
+
+.wp-contact__text {
+  display: block;
+  margin-top: 8rpx;
+  color: rgba(255, 255, 255, .62);
+  font-size: 20rpx;
+  line-height: 1.6;
+}
+
+.wp-contact__actions {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 20rpx;
+}
+
+.wp-contact__action {
+  flex: 1;
+  padding: 15rpx 10rpx;
+  background: #D8261B;
+  color: #FFFFFF;
+  font-size: 21rpx;
+  font-weight: 800;
+  text-align: center;
+}
+
+.wp-contact__action--light {
+  background: #FFFFFF;
+  color: #0C0C0C;
+}

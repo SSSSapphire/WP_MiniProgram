@@ -66,10 +66,6 @@ Page({
     wx.navigateTo({ url: '/pages/about/index' })
   },
 
-  openVenueKit() {
-    wx.navigateTo({ url: '/pages/venue-kit/index' })
-  },
-
   openAdmin() {
     wx.navigateTo({ url: '/pages/admin/index' })
   },

@@ -74,7 +74,7 @@
           <block wx:if="{{item.world}}">
             <view class="record-cell__kg">{{item.world.kg}}<text class="record-cell__unit">KG</text></view>
             <text class="record-cell__name">{{item.world.athlete}}</text>
-            <text class="record-cell__meta">{{item.world.country}} · {{item.world.date || '—'}}</text>
+            <text class="record-cell__meta">{{item.world.country}} · {{item.world.dateText || '—'}}</text>
             <text wx:if="{{item.world.standard}}" class="record-cell__flag">标准值</text>
           </block>
           <text wx:else class="record-cell__empty">—</text>
@@ -83,7 +83,7 @@
           <block wx:if="{{item.china}}">
             <view class="record-cell__kg">{{item.china.kg}}<text class="record-cell__unit">KG</text></view>
             <text class="record-cell__name">{{item.china.athlete}}</text>
-            <text class="record-cell__meta">CHN · {{item.china.date || '—'}}</text>
+            <text class="record-cell__meta">CHN<text wx:if="{{item.china.dateText}}"> · {{item.china.dateText}}</text></text>
             <text wx:if="{{item.china.standard}}" class="record-cell__flag">标准值</text>
           </block>
           <text wx:else class="record-cell__empty">—</text>

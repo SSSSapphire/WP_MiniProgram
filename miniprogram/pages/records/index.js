@@ -30,11 +30,20 @@ Page({
     const classList = classes[division][sex]
     const fallback = classList.includes(DEFAULT_CLASS[sex]) ? DEFAULT_CLASS[sex] : classList[0]
     const activeClass = classList.includes(this.data.activeClass) ? this.data.activeClass : fallback
+    const decorate = (record) => {
+      if (!record) {
+        return record
+      }
+      return {
+        ...record,
+        dateText: record.date ? record.date.replace(/-/g, '.') : ''
+      }
+    }
     const rows = getRecords(sex, activeClass, division, ageGroup).map((row) => ({
       key: row.key,
       label: row.label,
-      world: row.world,
-      china: row.china
+      world: decorate(row.world),
+      china: decorate(row.china)
     }))
     const divisionItem = divisions.find((item) => item.key === division)
     this.setData({

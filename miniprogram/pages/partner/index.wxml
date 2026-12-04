@@ -23,7 +23,6 @@
   <view class="sheet">
     <view class="partner-meta">
       <text class="partner-meta__field">{{partner.field}}</text>
-      <text class="partner-meta__no">NO. {{partner.no}}</text>
     </view>
 
     <view class="block">
@@ -96,10 +95,5 @@
       </view>
     </view>
 
-    <view class="source">
-      <view class="source__rule"></view>
-      <text class="source__text">WP CHINA 合作伙伴 · 排名不分先后</text>
-      <text class="source__en"> / SOURCE / WP CHINA</text>
-    </view>
   </view>
 </view>

@@ -56,7 +56,8 @@ World Powerlifting 中国区的场馆、赛事、纪录与运动员排名查询�
 - 按男子 / 女子与组别、RuleBook 级别切换，展示深蹲、卧推、硬拉、总成绩四项；男子含 120+，女子含 100+。
 - 两列对比：**WORLD / 世界** 与 **CHINA / 全国**。
 - 世界纪录来自 World Powerlifting 官方纪录页；全国纪录来自 WP China 官方纪录表的 12 个组别工作表。
-- 全国纪录只使用 WP China 官方发布数据，**不由 OpenPowerlifting / WP Asia Pacific Open 成绩重算**；APO 仅参与排名与历史赛事。
+- 当前版本全国纪录值仍以 WP China 官方表为准，APO 仅参与排名与历史赛事；官方表缺失的比赛日期已用 OPL 同名、同重量、同项目的结果补齐，未能匹配的只显示 `CHN`。
+- 全国纪录的正式重算规则（2019 FIBO 起、中国国籍不限地点、外籍仅中国馆赛/地区赛）见 [SYNC_DESIGN.md](SYNC_DESIGN.md) 与 `scripts/sync_opl.py`，首次全量同步后替换。
 - 原始页面中没有人类纪录、仅显示标准值的单元格标记为「标准值」，不与真实纪录混淆。
 
 ### 合作伙伴
@@ -221,8 +222,9 @@ MiniProgram_WP/
 
 - 世界纪录：`https://worldpowerlifting.com/records/mens-world-records/` 与女子对应页面；页面含 Open、Youth、Junior、Masters 40-44…80+。
 - 全国纪录：`http://www.worldpowerliftingchina.com/theworldrecord/mensrecord` 与女子对应页面；原始页面为 Vue 外壳，数据在 `.xlsx` 附件中，工作簿含 12 个组别工作表。
-- 覆盖 4 个组别、2 个性别、8 个级别、4 个项目，共 768 个世界 / 全国纪录单元；中国纪录原始页面没有日期 / 赛事 / 地点字段，页面显示为 `—`。
-- 全国纪录是官方表原样展示，不把 APO 或 OpenPowerlifting 成绩并入全国纪录。
+- 覆盖 4 个组别、2 个性别、8 个级别、4 个项目，共 768 个世界 / 全国纪录单元。
+- 中国纪录原始表没有日期字段；可匹配的日期已从 OPL 补齐，未能匹配的只显示 `CHN`，不再出现空日期占位。
+- 全国纪录当前仍按官方表原样展示，不把 APO 成绩并入；正式规则与同步机制见 [SYNC_DESIGN.md](SYNC_DESIGN.md)。
 - `standard` 标记表示源页面该单元格只有标准值、没有人类纪录；页面显示「标准值」，不当作纪录。
 
 ## 数据与资源脚本
@@ -251,6 +253,8 @@ python scripts/build_wp_assets.py  # 生成场馆卡、详情图、分享图
 ## 后端设计
 
 正式上线后的数据管理方案见 [BACKEND_DESIGN.md](BACKEND_DESIGN.md)：以微信云开发（CloudBase）为主，覆盖场馆、赛事、合作伙伴、管理员、年度赛程导入和缓存策略，按日访问 1,000 以内的规模设计，并提供从当前本地管理模式迁移的步骤。
+
+OpenPowerlifting 的下载、过滤、全国纪录规则、版本发布与回滚见 [SYNC_DESIGN.md](SYNC_DESIGN.md)。
 
 当前 `数据管理 / ADMIN` 仍使用 `wx.setStorageSync` 本地保存，适合内容校对和演示；接入云开发后，将 `utils/store.js` 的读写替换为云函数或数据库调用即可。
 
