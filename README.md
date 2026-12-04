@@ -254,7 +254,7 @@ python scripts/build_wp_assets.py  # 生成场馆卡、详情图、分享图
 
 正式上线后的数据管理方案见 [BACKEND_DESIGN.md](BACKEND_DESIGN.md)：以微信云开发（CloudBase）为主，覆盖场馆、赛事、合作伙伴、管理员、年度赛程导入和缓存策略，按日访问 1,000 以内的规模设计，并提供从当前本地管理模式迁移的步骤。
 
-OpenPowerlifting 的下载、过滤、全国纪录规则、版本发布与回滚见 [SYNC_DESIGN.md](SYNC_DESIGN.md)。首次配置、数据导入、管理员鉴权、同步和日常维护步骤见 [BACKEND_SETUP.md](BACKEND_SETUP.md)。
+OpenPowerlifting 的下载、过滤、全国纪录规则、版本发布与回滚见 [SYNC_DESIGN.md](SYNC_DESIGN.md)。首次配置、数据导入、管理员鉴权、同步和日常维护步骤见 [BACKEND_SETUP.md](BACKEND_SETUP.md)。从代码预检到微信审核发布的完整上线流程见 [RELEASE_RUNBOOK.md](RELEASE_RUNBOOK.md)。
 
 当前 `数据管理 / ADMIN` 仍使用 `wx.setStorageSync` 本地保存，适合内容校对和演示；接入云开发后，将 `utils/store.js` 的读写替换为云函数或数据库调用即可。
 
